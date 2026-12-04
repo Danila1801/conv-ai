@@ -12,7 +12,8 @@
 
 - 60 dialogues, 30 hotel and 30 restaurant, test split, seed 3407 (Dan's section 3 explains the choice).
 - 120 conversations, well above the 50 the assignment asks for.
-- Time: about 24 seconds per conversation on a Kaggle T4 in pilot 1, so under an hour. Replace this with the measured time of the full run.
+- Time, measured in the full run on Kaggle (4 Dec): the whole notebook took 19.4 minutes, the 120 conversations about 18.5 of them. Per conversation: 10.3 seconds with Expert A, 8.1 with Expert B (mean of the `seconds` field). Source: `results/conversations.jsonl` and `results/full_run_kaggle_log.json`.
+- The full run: 120 of 120 conversations ended by the answer tag after 3 messages, no format problem. Mean new tokens 120 (A) and 106 (B). Mean Expert prompt 1,236 tokens (A) and 560 (B). Longest message 109 tokens. Counted with `python notebook/tests/check_results.py`.
 
 ## What is saved per conversation
 

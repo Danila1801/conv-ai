@@ -4,12 +4,13 @@ Last updated: Fri 4 Dec 2026, by Goktug's Claude session (rows A and H, Goktug's
 
 ## Where we are
 
+- **The full run is done** (Fri 4 Dec). Antonia put the Kaggle output on `main` under `results/pilotto/`. The pull request of `wp-h-results` moves it to `results/conversations.jsonl`. All 120 conversations are there and end by the answer tag in 3 messages.
 - **4 Dec, 14:53: Goktug merged the pull requests of `wp-c-data` and `wp-d-agents`.** `main` now has the four section files (`02` to `05`), the notebook for the full run and the pilot files. The lines and board rows below that still say "pull request open" or name the branch `wp-d-agents` are from before the merge (they are Goktug's rows).
 - `main` holds the clean start of 4 Dec. Work is on one branch per work package, each with a pull request.
-- **The agents and the conversation loop are written and tested** (branch `wp-d-agents`, pull request open). They are notebook sections now: `notebook/sections/02_setup.py`, `04_methodology.py`, `05_run.py`.
+- **The agents and the conversation loop are written and tested**. They are notebook sections now: `notebook/sections/02_setup.py`, `04_methodology.py`, `05_run.py`.
 - `DESIGN.md` is draft 3. Four choices changed after the pilots. They are listed at its top and under "Waiting on a person" below.
 - Three more test runs were made (`results/pilot/pilot2-findings.md`). With the final setup all 12 test conversations end by the answer tag.
-- **Next step, and everything waits for it: the full run (H) on Kaggle, Sat 5 Dec.** `notebook/run_conversations.ipynb` is ready for it. How to run it is under "Waiting on a person".
+- **Next step, and everything waits for it: the judge (G) on the full run.** `notebook/run_judge.ipynb` downloads `results/conversations.jsonl` from `main`, so the pull request of `wp-h-results` has to be merged first. The rating sheet for Sun 6 Dec needs the judge's scores.
 - We are about a week behind the plan of 25 Nov. `WORKSPLIT.md` has the dates. There is no spare day.
 
 ## Board
@@ -25,7 +26,7 @@ States: not started, in progress, in review, done, blocked.
 | E | Conversation loop and stopping | Goktug | in review | `wp-d-agents` | Code done. Loop test passes (32 scripted conversations). 12 of 12 real test conversations end by the tag |
 | F | Counted metrics and plots | Dan | in review | `wp-f-metrics` | `06_metrics.py` (one row per conversation) and the first part of `09_results.py` (table per Expert, difference per dialogue, how it stopped, share of relevant sentences Expert B got, one figure). Tested on the pilot 3 file. Built on top of `wp-c-data`, merge that one first. Left: run it on the full run, Dan reads the code and writes three text cells |
 | G | LLM judge | Dan | in review | `wp-g-judge` | `07_judge.py`: Qwen2.5-3B, greedy, the four questions of `DESIGN.md` section 8, one per call, JSON in tags, a second try, answers saved in `results/judge_scores.csv`. Test without the model passes. `notebook/run_judge.ipynb` runs only the judge on saved conversations. A first run with the real model on the pilot 3 file is on Kaggle (pushed 4 Dec 15:15). Built on top of `wp-f-metrics`. Left: the judge on the full run, Dan reads the code and writes two text cells |
-| H | Full run | Goktug | in progress | `wp-h-full-run` | Goktug started `notebook/run_conversations.ipynb` on Kaggle on Fri 4 Dec. When it is done: check the file with `python notebook/tests/check_results.py`, then it goes to `main` as `results/conversations.jsonl` |
+| H | Full run | Goktug | done | `wp-h-results` | 120 conversations (60 dialogues x 2 Experts) in `results/conversations.jsonl`. `check_results.py` passes. Kaggle took 19.4 minutes for the whole notebook |
 | I | Rating guide and sheet | Antonia | not started | | Can start now. Criteria and scales are in `DESIGN.md`, sections 8 and 9. The exact four questions the judge gets and the words of the 1 to 5 scale are at the top of `notebook/sections/07_judge.py` (`JUDGE_CRITERIA`, `SCALE`). Use the same words in the guide, so we and the judge answer the same questions. The code for the sheet is done (Dan's session, branch `wp-i-rating-sheet`): `08_human_eval.py` picks the 30 conversations from the judge's scores and writes `results/human/rating_sheet.csv` without the Expert names. How to fill it in: `notebook/notes/08_human_eval.md`, part 2. The sheet itself can only be made after the judge has run on the full run |
 | J | Human ratings | all | not started | | Sun 6 Dec. Needs H and G first |
 | K | Agreement | Antonia | in progress | `wp-k-agreement` | The code is done (Dan's session): part 6.3 of `09_results.py` reads our three sheets, checks them, and gives Cohen's kappa for yes or no and Spearman for the three scores, for each pair of us and for us against the judge. Tested with made-up ratings. Left: our ratings (J), then Antonia writes the two text cells. Facts in plain words: `notebook/notes/09_results.md`, part 4 |
@@ -41,10 +42,7 @@ States: not started, in progress, in review, done, blocked.
 
 ## Waiting on a person
 
-- **Goktug: the full run is running on Kaggle (started Fri 4 Dec).** What is left, in this order:
-  1. When it is done: open the version -> "Output" -> download `results/conversations.jsonl`. Do not print the page as PDF, that lost 7 conversations in pilot 1.
-  2. Give the file to your Claude session, or put it in the repo as `results/conversations.jsonl` and run `python notebook/tests/check_results.py`. It says if all 120 conversations of the 60 dialogues are there.
-  3. Merge the pull request that brings the file to `main`. The judge run (`notebook/run_judge.ipynb`) downloads it from there, and the rating sheet for Sun 6 Dec needs the judge.
+- **Goktug or Dan: merge the pull request of `wp-h-results` now.** It only moves the file of the full run to `results/conversations.jsonl`, where `notebook/run_judge.ipynb` downloads it from. The judge can start as soon as it is merged.
 - **Dan, Antonia: read the table at the top of `DESIGN.md`.** The full run that Goktug started on 4 Dec uses these defaults. If you disagree with one, say so now, because a change means a new run:
   1. The Beginner writes the final reply.
   2. Message 1 is fixed text: the dialogue quoted by code, and "What do the reviews say about this?".
@@ -100,3 +98,4 @@ Done:
 | 4 Dec | Goktug | The known weak points of the test runs (no follow-up questions, three tuning dialogues in the list of 60) do not block anything and nothing is changed for them. What counts is full marks on the rubric | They are described in `results/pilot/pilot2-findings.md` and belong in the discussion of the results, not in the plan |
 | 4 Dec | Goktug | Dan writes the text cells of sections 2, 4 and 5 (work package M). Goktug keeps their code | Goktug's decision |
 | 4 Dec | Goktug | The full run was started on Kaggle on Fri 4 Dec, a day early, with the draft 3 defaults | It was ready, and everything after it waits for its file |
+| 4 Dec | Goktug's session | The file of the full run moves from `results/pilotto/conversations_1_data/` to `results/conversations.jsonl`, its Kaggle log to `results/full_run_kaggle_log.json` | The notebooks download it from `results/conversations.jsonl`. The copy of `dialogue_ids.json` there was the same as `results/dialogue_ids.json` and was removed |
