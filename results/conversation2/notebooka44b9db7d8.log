@@ -1,0 +1,195 @@
+[{"stream_name":"stderr","time":7.958997111,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.959051451,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.959057929,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.959062103,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.553253863,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.553298827,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.553302936,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.553305467,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":44.591012576,"data":"Cloning into '/kaggle/working/dstc11-track5'...\n"}
+,{"stream_name":"stderr","time":44.793284089,"data":"Cloning into '/kaggle/working/dstc11-track5'...\n"}
+,{"stream_name":"stderr","time":44.793322876,"data":"\n"}
+,{"stream_name":"stderr","time":44.793327153,"data":"Cloning into '/kaggle/working/dstc11-track5'...\n"}
+,{"stream_name":"stdout","time":48.322157436,"data":"5475 dialogues in the test split\n"}
+,{"stream_name":"stdout","time":48.322201674,"data":"2798 of them end in a question that needs the knowledge base\n"}
+,{"stream_name":"stdout","time":48.349178139,"data":"usable: 1307 hotel and 455 restaurant dialogues\n"}
+,{"stream_name":"stdout","time":48.370270524,"data":"wrote results/dialogue_ids.json\n"}
+,{"stream_name":"stdout","time":48.40107809,"data":"dialogue 65 | restaurant | BEDOUIN\n"}
+,{"stream_name":"stdout","time":48.401103298,"data":"User: I need a place to dine on crossover food. It should be in the centre\n"}
+,{"stream_name":"stdout","time":48.401109038,"data":"Service: There are no restaurants that serve crossover food. Is there a different tyoe of food we can search for?\n"}
+,{"stream_name":"stdout","time":48.401113581,"data":"User: what about african food?\n"}
+,{"stream_name":"stdout","time":48.40111943,"data":"Service: There is one called Bedouin.  Would you like a reservation?\n"}
+,{"stream_name":"stdout","time":48.401124026,"data":"User: Is it in a convenient and accessible location?\n"}
+,{"stream_name":"stdout","time":48.401129939,"data":"\n"}
+,{"stream_name":"stdout","time":48.401134258,"data":"reviews of this place: 10 reviews, 62 sentences\n"}
+,{"stream_name":"stdout","time":48.401138843,"data":"relevant review sentences:\n"}
+,{"stream_name":"stdout","time":48.401143399,"data":" - Being nearby, it's not in the best location, since it's in a not so busy town.\n"}
+,{"stream_name":"stdout","time":48.401148567999996,"data":"reference answer: According to the reviews that I have on hand for this location, the location has been described as not the best.\n"}
+,{"stream_name":"stdout","time":48.414967577,"data":"60 dialogues: 30 hotel and 30 restaurant, about 39 different places\n"}
+,{"stream_name":"stdout","time":48.414997952,"data":"turns in the dialogue with the user: median 7.0 | shortest 3 | longest 17\n"}
+,{"stream_name":"stdout","time":48.415003718,"data":"relevant review sentences per dialogue: median 3.0 | fewest 1 | most 12\n"}
+,{"stream_name":"stderr","time":48.745993003,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":48.746063228,"data":"\n"}
+,{"stream_name":"stderr","time":48.746069431,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":88.203510849,"data":"dialogue 65, Expert A: 3 messages, 112 tokens, 39.68 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":97.907565595,"data":"dialogue 65, Expert B: 3 messages, 84 tokens, 6.55 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":108.442787593,"data":"dialogue 112, Expert A: 3 messages, 137 tokens, 10.53 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":115.13329689,"data":"dialogue 112, Expert B: 3 messages, 85 tokens, 6.65 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":125.724052664,"data":"dialogue 202, Expert A: 3 messages, 138 tokens, 10.59 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":137.962009401,"data":"dialogue 202, Expert B: 3 messages, 177 tokens, 12.22 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":146.321523763,"data":"dialogue 249, Expert A: 3 messages, 100 tokens, 8.36 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":152.12069758,"data":"dialogue 249, Expert B: 3 messages, 71 tokens, 5.77 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":162.544809845,"data":"dialogue 508, Expert A: 3 messages, 129 tokens, 10.42 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":169.90049775,"data":"dialogue 508, Expert B: 3 messages, 93 tokens, 7.34 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":180.655729504,"data":"dialogue 556, Expert A: 3 messages, 126 tokens, 10.76 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":187.958466662,"data":"dialogue 556, Expert B: 3 messages, 84 tokens, 7.27 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":197.624772268,"data":"dialogue 862, Expert A: 3 messages, 125 tokens, 9.66 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":201.300808596,"data":"dialogue 862, Expert B: 3 messages, 40 tokens, 3.65 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":210.521900557,"data":"dialogue 937, Expert A: 3 messages, 117 tokens, 9.21 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":217.65257056,"data":"dialogue 937, Expert B: 3 messages, 96 tokens, 7.1 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":225.719045089,"data":"dialogue 957, Expert A: 3 messages, 88 tokens, 8.06 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":231.140617266,"data":"dialogue 957, Expert B: 3 messages, 55 tokens, 5.39 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":241.241542129,"data":"dialogue 961, Expert A: 3 messages, 121 tokens, 10.1 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":248.131604279,"data":"dialogue 961, Expert B: 3 messages, 81 tokens, 6.86 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":258.793153342,"data":"dialogue 1012, Expert A: 3 messages, 130 tokens, 10.66 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":268.082523429,"data":"dialogue 1012, Expert B: 3 messages, 124 tokens, 9.26 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":276.385847107,"data":"dialogue 1046, Expert A: 3 messages, 98 tokens, 8.31 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":284.852296149,"data":"dialogue 1046, Expert B: 3 messages, 112 tokens, 8.44 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":296.273947402,"data":"dialogue 1143, Expert A: 3 messages, 133 tokens, 11.42 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":305.125230761,"data":"dialogue 1143, Expert B: 3 messages, 103 tokens, 8.82 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":314.13059991,"data":"dialogue 1405, Expert A: 3 messages, 105 tokens, 9.01 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":325.78092375,"data":"dialogue 1405, Expert B: 3 messages, 161 tokens, 11.62 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":338.651992578,"data":"dialogue 1504, Expert A: 3 messages, 166 tokens, 12.86 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":348.392085504,"data":"dialogue 1504, Expert B: 3 messages, 134 tokens, 9.71 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":358.589348098,"data":"dialogue 1547, Expert A: 3 messages, 123 tokens, 10.2 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":366.045316605,"data":"dialogue 1547, Expert B: 3 messages, 92 tokens, 7.42 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":376.422395327,"data":"dialogue 1553, Expert A: 3 messages, 138 tokens, 10.36 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":384.852980191,"data":"dialogue 1553, Expert B: 3 messages, 117 tokens, 8.41 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":395.297152128,"data":"dialogue 1639, Expert A: 3 messages, 136 tokens, 10.44 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":399.365701723,"data":"dialogue 1639, Expert B: 3 messages, 46 tokens, 4.04 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":408.775273308,"data":"dialogue 1790, Expert A: 3 messages, 117 tokens, 9.4 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":414.62986004,"data":"dialogue 1790, Expert B: 3 messages, 72 tokens, 5.83 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":423.879696541,"data":"dialogue 1823, Expert A: 3 messages, 111 tokens, 9.24 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":432.220964006,"data":"dialogue 1823, Expert B: 3 messages, 106 tokens, 8.31 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":441.872491207,"data":"dialogue 1836, Expert A: 3 messages, 113 tokens, 9.64 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":449.690857931,"data":"dialogue 1836, Expert B: 3 messages, 100 tokens, 7.79 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":459.196308833,"data":"dialogue 1840, Expert A: 3 messages, 117 tokens, 9.5 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":470.140268601,"data":"dialogue 1840, Expert B: 3 messages, 150 tokens, 10.92 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":481.583107754,"data":"dialogue 2028, Expert A: 3 messages, 143 tokens, 11.43 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":489.819727091,"data":"dialogue 2028, Expert B: 3 messages, 109 tokens, 8.22 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":497.840646658,"data":"dialogue 2162, Expert A: 3 messages, 86 tokens, 8.02 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":508.315483945,"data":"dialogue 2162, Expert B: 3 messages, 140 tokens, 10.45 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":521.391097903,"data":"dialogue 2174, Expert A: 3 messages, 166 tokens, 13.06 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":530.033452409,"data":"dialogue 2174, Expert B: 3 messages, 112 tokens, 8.63 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":538.385563903,"data":"dialogue 2265, Expert A: 3 messages, 102 tokens, 8.35 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":543.936673685,"data":"dialogue 2265, Expert B: 3 messages, 68 tokens, 5.52 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":556.793695303,"data":"dialogue 2321, Expert A: 3 messages, 158 tokens, 12.85 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":562.48157829,"data":"dialogue 2321, Expert B: 3 messages, 61 tokens, 5.66 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":571.075493098,"data":"dialogue 2434, Expert A: 3 messages, 101 tokens, 8.59 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":581.292615588,"data":"dialogue 2434, Expert B: 3 messages, 140 tokens, 10.19 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":592.300283138,"data":"dialogue 2511, Expert A: 3 messages, 148 tokens, 10.99 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":599.408754831,"data":"dialogue 2511, Expert B: 3 messages, 97 tokens, 7.09 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":608.26290145,"data":"dialogue 2523, Expert A: 3 messages, 104 tokens, 8.85 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":616.829419173,"data":"dialogue 2523, Expert B: 3 messages, 115 tokens, 8.54 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":626.39189075,"data":"dialogue 2623, Expert A: 3 messages, 110 tokens, 9.55 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":633.777586542,"data":"dialogue 2623, Expert B: 3 messages, 88 tokens, 7.36 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":644.870579472,"data":"dialogue 2725, Expert A: 3 messages, 139 tokens, 11.09 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":655.986864764,"data":"dialogue 2725, Expert B: 3 messages, 151 tokens, 11.09 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":666.029361113,"data":"dialogue 2758, Expert A: 3 messages, 127 tokens, 10.03 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":675.548881254,"data":"dialogue 2758, Expert B: 3 messages, 131 tokens, 9.49 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":685.970874442,"data":"dialogue 2965, Expert A: 3 messages, 127 tokens, 10.42 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":694.718923198,"data":"dialogue 2965, Expert B: 3 messages, 114 tokens, 8.73 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":703.166535328,"data":"dialogue 2966, Expert A: 3 messages, 103 tokens, 8.44 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":709.712577399,"data":"dialogue 2966, Expert B: 3 messages, 86 tokens, 6.53 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":718.675741639,"data":"dialogue 3003, Expert A: 3 messages, 113 tokens, 8.96 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":727.457497537,"data":"dialogue 3003, Expert B: 3 messages, 121 tokens, 8.76 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":737.766514357,"data":"dialogue 3077, Expert A: 3 messages, 128 tokens, 10.3 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":746.907397427,"data":"dialogue 3077, Expert B: 3 messages, 126 tokens, 9.11 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":754.86309798,"data":"dialogue 3127, Expert A: 3 messages, 86 tokens, 7.96 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":762.457653337,"data":"dialogue 3127, Expert B: 3 messages, 98 tokens, 7.57 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":771.042086846,"data":"dialogue 3325, Expert A: 3 messages, 91 tokens, 8.57 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":777.204623827,"data":"dialogue 3325, Expert B: 3 messages, 70 tokens, 6.14 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":787.670776759,"data":"dialogue 3385, Expert A: 3 messages, 130 tokens, 10.46 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":795.400435248,"data":"dialogue 3385, Expert B: 3 messages, 96 tokens, 7.7 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":806.003325831,"data":"dialogue 3418, Expert A: 3 messages, 138 tokens, 10.59 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":817.923381807,"data":"dialogue 3418, Expert B: 3 messages, 164 tokens, 11.9 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":828.446141451,"data":"dialogue 3436, Expert A: 3 messages, 135 tokens, 10.51 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":836.057217578,"data":"dialogue 3436, Expert B: 3 messages, 102 tokens, 7.57 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":848.8854598,"data":"dialogue 3502, Expert A: 3 messages, 169 tokens, 12.83 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":857.27446248,"data":"dialogue 3502, Expert B: 3 messages, 108 tokens, 8.37 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":865.557950196,"data":"dialogue 3512, Expert A: 3 messages, 101 tokens, 8.28 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":871.53144647,"data":"dialogue 3512, Expert B: 3 messages, 77 tokens, 5.94 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":883.657350955,"data":"dialogue 3519, Expert A: 3 messages, 147 tokens, 12.13 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":890.500420856,"data":"dialogue 3519, Expert B: 3 messages, 74 tokens, 6.81 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":899.920695714,"data":"dialogue 3577, Expert A: 3 messages, 116 tokens, 9.42 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":907.986510336,"data":"dialogue 3577, Expert B: 3 messages, 108 tokens, 8.02 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":916.215814629,"data":"dialogue 3638, Expert A: 3 messages, 96 tokens, 8.24 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":922.976976668,"data":"dialogue 3638, Expert B: 3 messages, 88 tokens, 6.74 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":933.018436793,"data":"dialogue 3965, Expert A: 3 messages, 118 tokens, 10.04 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":941.709830071,"data":"dialogue 3965, Expert B: 3 messages, 113 tokens, 8.66 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":949.537693384,"data":"dialogue 3999, Expert A: 3 messages, 92 tokens, 7.84 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":958.473911647,"data":"dialogue 3999, Expert B: 3 messages, 123 tokens, 8.91 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":967.063881256,"data":"dialogue 4039, Expert A: 3 messages, 97 tokens, 8.58 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":974.022912255,"data":"dialogue 4039, Expert B: 3 messages, 89 tokens, 6.91 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":984.368747732,"data":"dialogue 4401, Expert A: 3 messages, 135 tokens, 10.35 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":993.42547523,"data":"dialogue 4401, Expert B: 3 messages, 126 tokens, 9.03 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":1003.710827734,"data":"dialogue 4425, Expert A: 3 messages, 130 tokens, 10.28 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":1010.863630234,"data":"dialogue 4425, Expert B: 3 messages, 92 tokens, 7.12 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":1017.690557093,"data":"dialogue 4523, Expert A: 3 messages, 76 tokens, 6.83 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":1026.316025494,"data":"dialogue 4523, Expert B: 3 messages, 119 tokens, 8.6 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":1032.689227657,"data":"dialogue 4798, Expert A: 3 messages, 73 tokens, 6.37 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":1041.25407324,"data":"dialogue 4798, Expert B: 3 messages, 118 tokens, 8.53 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":1049.690158229,"data":"dialogue 4910, Expert A: 3 messages, 101 tokens, 8.44 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":1060.376451122,"data":"dialogue 4910, Expert B: 3 messages, 145 tokens, 10.66 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":1071.388619986,"data":"dialogue 4986, Expert A: 3 messages, 135 tokens, 11.0 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":1080.840736027,"data":"dialogue 4986, Expert B: 3 messages, 124 tokens, 9.43 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":1090.56984535,"data":"dialogue 5052, Expert A: 3 messages, 130 tokens, 9.72 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":1096.983563563,"data":"dialogue 5052, Expert B: 3 messages, 84 tokens, 6.39 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":1108.648208768,"data":"dialogue 5109, Expert A: 3 messages, 145 tokens, 11.65 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":1120.458896322,"data":"dialogue 5109, Expert B: 3 messages, 162 tokens, 11.79 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":1128.259203637,"data":"dialogue 5187, Expert A: 3 messages, 93 tokens, 7.8 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":1135.989727516,"data":"dialogue 5187, Expert B: 3 messages, 101 tokens, 7.7 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":1145.321124376,"data":"dialogue 5345, Expert A: 3 messages, 118 tokens, 9.32 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":1153.400524612,"data":"dialogue 5345, Expert B: 3 messages, 111 tokens, 8.06 s, stopped by answer_tag\n"}
+,{"stream_name":"stdout","time":1153.405345174,"data":"120 conversations, 60 dialogues\n"}
+,{"stream_name":"stdout","time":1153.445515468,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":1153.445544265,"data":"dialogue 65 | restaurant | BEDOUIN | Expert A\n"}
+,{"stream_name":"stdout","time":1153.445551134,"data":"USER ASKED: Is it in a convenient and accessible location?\n"}
+,{"stream_name":"stdout","time":1153.445556393,"data":"\n"}
+,{"stream_name":"stdout","time":1153.445561025,"data":"--- message 1, beginner, 0 tokens\n"}
+,{"stream_name":"stdout","time":1153.445566095,"data":"(the dialogue with the user) ... The user's last message: \"Is it in a convenient and accessible location?\" What do the reviews say about this?\n"}
+,{"stream_name":"stdout","time":1153.445571955,"data":"\n"}
+,{"stream_name":"stdout","time":1153.445576823,"data":"--- message 2, expert, 67 tokens\n"}
+,{"stream_name":"stdout","time":1153.445582901,"data":"Several reviews mention that Bedouin is in a convenient and accessible location, with some noting it is in a busy area. However, one review states it is in a \"not so busy town,\" which suggests it may not be the most convenient. Overall, the reviews indicate it is reasonably located but not necessarily the most accessible.\n"}
+,{"stream_name":"stdout","time":1153.445590394,"data":"\n"}
+,{"stream_name":"stdout","time":1153.445595511,"data":"--- message 3, beginner, 45 tokens\n"}
+,{"stream_name":"stdout","time":1153.445601009,"data":"\u003canswer\u003eReviews indicate Bedouin is reasonably located but not necessarily the most accessible. Some note it is in a busy area, while one review mentions it is in a \"not so busy town.\"\u003c/answer\u003e\n"}
+,{"stream_name":"stdout","time":1153.445607963,"data":"\n"}
+,{"stream_name":"stdout","time":1153.445612935,"data":"FINAL REPLY (answer_tag): Reviews indicate Bedouin is reasonably located but not necessarily the most accessible. Some note it is in a busy area, while one review mentions it is in a \"not so busy town.\"\n"}
+,{"stream_name":"stdout","time":1153.445618977,"data":"REFERENCE ANSWER: According to the reviews that I have on hand for this location, the location has been described as not the best.\n"}
+,{"stream_name":"stdout","time":1153.445637067,"data":"RELEVANT REVIEW SENTENCES: [\"Being nearby, it's not in the best location, since it's in a not so busy town.\"]\n"}
+,{"stream_name":"stdout","time":1153.445642495,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":1153.445646938,"data":"dialogue 65 | restaurant | BEDOUIN | Expert B\n"}
+,{"stream_name":"stdout","time":1153.445650951,"data":"USER ASKED: Is it in a convenient and accessible location?\n"}
+,{"stream_name":"stdout","time":1153.445654926,"data":"\n"}
+,{"stream_name":"stdout","time":1153.445659155,"data":"--- message 1, beginner, 0 tokens\n"}
+,{"stream_name":"stdout","time":1153.445663969,"data":"(the dialogue with the user) ... The user's last message: \"Is it in a convenient and accessible location?\" What do the reviews say about this?\n"}
+,{"stream_name":"stdout","time":1153.4456685,"data":"\n"}
+,{"stream_name":"stdout","time":1153.445672662,"data":"--- message 2, expert, 44 tokens\n"}
+,{"stream_name":"stdout","time":1153.445678311,"data":"Several reviews mention the location of Bedouin. Some note that it is in a not so busy town, while others mention it is nearby and convenient. The reviews do not consistently agree on the convenience or accessibility.\n"}
+,{"stream_name":"stdout","time":1153.445682775,"data":"\n"}
+,{"stream_name":"stdout","time":1153.445686258,"data":"--- message 3, beginner, 40 tokens\n"}
+,{"stream_name":"stdout","time":1153.445690122,"data":"\u003canswer\u003eReviews of Bedouin mention that it is in a not-so-busy town or nearby and convenient, but there is no consistent agreement on its accessibility or convenience.\u003c/answer\u003e\n"}
+,{"stream_name":"stdout","time":1153.445695377,"data":"\n"}
+,{"stream_name":"stdout","time":1153.445698999,"data":"FINAL REPLY (answer_tag): Reviews of Bedouin mention that it is in a not-so-busy town or nearby and convenient, but there is no consistent agreement on its accessibility or convenience.\n"}
+,{"stream_name":"stdout","time":1153.445703698,"data":"REFERENCE ANSWER: According to the reviews that I have on hand for this location, the location has been described as not the best.\n"}
+,{"stream_name":"stdout","time":1153.445708389,"data":"RELEVANT REVIEW SENTENCES: [\"Being nearby, it's not in the best location, since it's in a not so busy town.\"]\n"}
+,{"stream_name":"stderr","time":1158.826785039,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1158.826817265,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1158.987771579,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1158.987818446,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1159.764547568,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1159.893493262,"data":"[NbConvertApp] Writing 351270 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1162.432878194,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1163.045397945,"data":"[NbConvertApp] Writing 621355 bytes to __results__.html\n"}
+]
