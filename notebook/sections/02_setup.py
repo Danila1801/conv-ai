@@ -1,7 +1,7 @@
 # %% [markdown]
 # ## 2. Setup
 #
-# _Text to write (Goktug): what this section prepares and in which order. Notes: `notebook/notes/02_setup.md`._
+# _Text to write (Dan): what this section prepares and in which order. Notes: `notebook/notes/02_setup.md`._
 
 # %%
 import json
@@ -20,7 +20,7 @@ except ImportError:
 # %% [markdown]
 # ### 2.1 Settings
 #
-# _Text to write (Goktug): every number we chose ourselves is here, in one place. Say for each where it comes from._
+# _Text to write (Dan): every number we chose ourselves is here, in one place. Say for each where it comes from._
 
 # %%
 # ---- the model, as in the course notebooks ----
@@ -49,7 +49,7 @@ os.makedirs(RESULTS_DIR, exist_ok=True)
 # %% [markdown]
 # ### 2.2 The model
 #
-# _Text to write (Goktug): one model for both agents, thinking mode off, why. Notes: `notebook/notes/02_setup.md`._
+# _Text to write (Dan): one model for both agents, thinking mode off, why. Notes: `notebook/notes/02_setup.md`._
 
 # %%
 _model, _tokenizer = None, None

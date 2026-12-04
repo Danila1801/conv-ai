@@ -27,6 +27,10 @@ Newest entry on top. One entry per working session. Keep entries short.
 - The download of saved results in `05_run.py` (`USE_SAVED_RESULTS = True` without the file) was not run. The file does not exist yet.
 - Goktug has not read the code yet.
 
+**After the hand-over, same day (Goktug's decisions)**
+- The weak points below do not block the full run. Nothing is changed for them.
+- The text cells of sections 2, 4 and 5 go to Dan (work package M). `WORKSPLIT.md`, the board and the "Text to write" lines are changed.
+
 **Known weak points, for the group**
 - The Beginner never asked a follow-up question in pilot 3. Every conversation has 3 messages, so the number of turns will hardly differ between the Experts.
 - Dialogues 508, 1143 and 3502 were used to tune the prompts and are also in the list of 60.

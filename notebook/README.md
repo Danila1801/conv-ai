@@ -31,7 +31,7 @@ A file is created by its owner when the work starts. If you need something in a 
 
 The rubric gives 0 points for presentation if the content is AI-generated, and the code has to be authored by us. So:
 
-- The text cells are written by the owner, in their own words.
+- The text cells are written by a person, in their own words. For `02_setup.py`, `04_methodology.py` and `05_run.py` that is Dan (Goktug's decision of 4 Dec). The code of these three files stays Goktug's. Everywhere else the owner of the file writes the text.
 - A Claude session may put facts, numbers and pointers to the course material in `notebook/notes/<section>.md`. That folder is working material and is not part of the hand-in.
 - Code that a Claude session wrote is read, run and understood by its owner before it goes into the hand-in. What Claude did is logged in `coordination/AI-USAGE.md`.
 

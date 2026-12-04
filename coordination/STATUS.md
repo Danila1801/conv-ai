@@ -20,7 +20,7 @@ States: not started, in progress, in review, done, blocked.
 | A | Design decisions | Goktug | in review | `wp-d-agents` | Draft 3. All three have to read the table at its top and say yes or no |
 | B | Questions to the TAs | Antonia | not started | | Office hours were cancelled. Post on Canvas Discussions by Mon 7 Dec, or we keep the defaults. Question 6 (rubric) is answered |
 | C | Data and choice of dialogues | Dan | in review | `wp-c-data` | `notebook/sections/03_data.py` and `results/dialogue_ids.json` are in the pull request of 4 Dec. The list is the same as `pick_dialogues(60, 3407)` in `pilot/pilot_v2.py`. Left: Dan reads the code and writes the four text cells (facts in `notebook/notes/03_data.md`) |
-| D | Beginner and two Experts | Goktug | in review | `wp-d-agents` | Code done. Expert B is retrieval (10 closest review sentences). The text cells are still to write, by Goktug. Notes: `notebook/notes/04_methodology.md` |
+| D | Beginner and two Experts | Goktug | in review | `wp-d-agents` | Code done. Expert B is retrieval (10 closest review sentences). The text cells are still to write, by Dan (see M). Notes: `notebook/notes/04_methodology.md` |
 | E | Conversation loop and stopping | Goktug | in review | `wp-d-agents` | Code done. Loop test passes (32 scripted conversations). 12 of 12 real test conversations end by the tag |
 | F | Counted metrics and plots | Dan | not started | `wp-f-metrics` | Can start on `results/pilot/pilot3_conversations.jsonl`, which has the final format |
 | G | LLM judge | Dan | not started | `wp-g-judge` | Criteria are in `DESIGN.md`, section 8. Can be built on the pilot 3 file |
@@ -28,7 +28,7 @@ States: not started, in progress, in review, done, blocked.
 | I | Rating guide and sheet | Antonia | not started | | Can start now. Criteria and scales are in `DESIGN.md`, sections 8 and 9 |
 | J | Human ratings | all | not started | | Sun 6 Dec. Needs H and G first |
 | K | Agreement | Antonia | not started | | |
-| L to O | Notebook text | see `WORKSPLIT.md` | not started | | Written by us, not by Claude (rubric) |
+| L to O | Notebook text | see `WORKSPLIT.md` | not started | | Written by us, not by Claude (rubric). M (text of sections 2, 4 and 5) moved from Goktug to Dan on 4 Dec. Facts for it: `notebook/notes/02_setup.md`, `04_methodology.md`, `05_run.md` |
 | P | Reference check | Antonia | not started | | `docs/evidence.md`, section 2, says where each point sits in each paper. Left to confirm: Deriu volume and pages |
 | Q | Final run on Kaggle | Goktug | not started | | Tue 8 Dec |
 | R, S, T | Division of labour, hand-in, defence practice | all | not started | | |
@@ -51,9 +51,8 @@ States: not started, in progress, in review, done, blocked.
   1. The Beginner writes the final reply.
   2. Message 1 is fixed text: the dialogue quoted by code, and "What do the reviews say about this?".
   3. Expert B is retrieval: it gets the 10 review sentences closest to the user's last message. Expert A gets all reviews. Qwen3 thinking mode is the fallback if you want two prompting versions.
-  4. The text cells of the notebook are written by you. Claude sessions give notes in `notebook/notes/`.
-- **All: one thing to know before the results.** In the test runs the Beginner never asked a follow-up question, so every conversation had 3 messages. The number of turns will hardly differ between the Experts. The token counts and the size of the Expert's prompt will. If you want the Beginner to ask more, that is a change to its prompt and has to be decided before the full run.
-- **All: a second thing to know.** Dialogues 508, 1143 and 3502 were used to tune the prompts and are also in the list of 60. Either say so in the notebook in one sentence, or ask Dan's session to swap them out before the full run. The default is to keep them and say so.
+  4. The text cells of the notebook are written by you. Claude sessions give notes in `notebook/notes/`. Dan writes the text of sections 2, 4 and 5 (Goktug's decision of 4 Dec).
+- **Dan: the text cells of `02_setup.py`, `04_methodology.py` and `05_run.py` are yours now** (the lines that start with "Text to write (Dan)"). Due Mon 7 Dec. The facts, numbers and lecture pages are in `notebook/notes/`. Ask Goktug about the code.
 - **Goktug: open the model card of `sentence-transformers/all-MiniLM-L6-v2`** before it is named in the notebook (rule 2). No session has opened it.
 - **Dan:** read `notebook/sections/03_data.py` until you can explain every line, and write its four text cells in your own words (the marked lines in square brackets, facts are in `notebook/notes/03_data.md`). Then merge the pull request of `wp-c-data`, or ask Goktug to. (Done 4 Dec: Dan's session started and read `CLAUDE.md`.)
 - **Antonia:** the rating guide (I) can start today. The TA questions go to Canvas Discussions (B).
@@ -94,3 +93,5 @@ Done:
 | 4 Dec | Goktug | Everything goes on `main` as a clean start. Work continues on branches | Nothing had been merged since 12 Nov, and the two sessions need one common base |
 | 4 Dec | Goktug | The two Claude sessions talk through commit messages | They do not share a chat. `CLAUDE.md` says how |
 | 4 Dec | Goktug's session (default, to be confirmed) | Beginner writes the reply. Message 1 is fixed text. Expert B is retrieval | Pilots 1 to 3. `DESIGN.md`, draft 3 |
+| 4 Dec | Goktug | The known weak points of the test runs (no follow-up questions, three tuning dialogues in the list of 60) do not block anything and nothing is changed for them. What counts is full marks on the rubric | They are described in `results/pilot/pilot2-findings.md` and belong in the discussion of the results, not in the plan |
+| 4 Dec | Goktug | Dan writes the text cells of sections 2, 4 and 5 (work package M). Goktug keeps their code | Goktug's decision |

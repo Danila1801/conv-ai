@@ -1,4 +1,4 @@
-# Notes for section 4, Methodology (`04_methodology.py`). Writer: Goktug
+# Notes for section 4, Methodology (`04_methodology.py`). Writer: Dan (decided by Goktug on 4 Dec). Code owner: Goktug
 
 The reasons are in `DESIGN.md`, sections 1, 3 and 5. The numbers are from the pilots (`results/pilot/`). This file lists what each text cell should cover.
 

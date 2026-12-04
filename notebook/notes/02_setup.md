@@ -1,4 +1,4 @@
-# Notes for section 2, Setup (`02_setup.py`). Writer: Goktug
+# Notes for section 2, Setup (`02_setup.py`). Writer: Dan (decided by Goktug on 4 Dec). Code owner: Goktug
 
 ## What the code does
 

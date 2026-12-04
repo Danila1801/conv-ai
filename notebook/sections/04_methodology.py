@@ -1,12 +1,12 @@
 # %% [markdown]
 # ## 4. Methodology
 #
-# _Text to write (Goktug): the two roles, who sees what, who writes the final reply and why. Notes: `notebook/notes/04_methodology.md`._
+# _Text to write (Dan): the two roles, who sees what, who writes the final reply and why. Notes: `notebook/notes/04_methodology.md`._
 
 # %% [markdown]
 # ### 4.1 The Beginner
 #
-# _Text to write (Goktug): what the Beginner knows, its two options after an Expert answer, why the prompt has an example and why it says who reads each message._
+# _Text to write (Dan): what the Beginner knows, its two options after an Expert answer, why the prompt has an example and why it says who reads each message._
 
 # %%
 BEGINNER_PROMPT = """You are the Beginner, a new assistant at a booking service for hotels and restaurants.
@@ -40,7 +40,7 @@ BEGINNER_REMINDER = ("(If this covers the user's last message, write the reply f
 # %% [markdown]
 # ### 4.2 The Expert, in two versions
 #
-# _Text to write (Goktug): what both versions share, the one thing that differs, what we expect and why. Notes: `notebook/notes/04_methodology.md`._
+# _Text to write (Dan): what both versions share, the one thing that differs, what we expect and why. Notes: `notebook/notes/04_methodology.md`._
 
 # %%
 EXPERT_PROMPT = """You are the Expert, an experienced assistant at a booking service. You know the customer reviews of {name}.
@@ -93,7 +93,7 @@ def expert_knowledge(expert_version, entity_name, reviews, last_user_message):
 # %% [markdown]
 # ### 4.3 One conversation, and how it stops
 #
-# _Text to write (Goktug): the turn taking, why message 1 is fixed text, the answer tag, the cap, what counts as a format problem._
+# _Text to write (Dan): the turn taking, why message 1 is fixed text, the answer tag, the cap, what counts as a format problem._
 
 # %%
 ANSWER_TAG = re.compile(r"<answer>(.*?)</answer>", re.DOTALL)

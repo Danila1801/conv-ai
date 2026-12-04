@@ -1,4 +1,4 @@
-# Notes for section 5, running the conversations (`05_run.py`). Writer: Goktug
+# Notes for section 5, running the conversations (`05_run.py`). Writer: Dan (decided by Goktug on 4 Dec). Code owner: Goktug
 
 ## What the code does
 

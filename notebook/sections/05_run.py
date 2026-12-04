@@ -3,7 +3,7 @@
 #
 # ### 5.1 Running the conversations
 #
-# _Text to write (Goktug): 60 dialogues, each with Expert A and Expert B, so 120 conversations. What is saved per conversation and why we save it. Notes: `notebook/notes/05_run.md`._
+# _Text to write (Dan): 60 dialogues, each with Expert A and Expert B, so 120 conversations. What is saved per conversation and why we save it. Notes: `notebook/notes/05_run.md`._
 
 # %%
 CONVERSATIONS_PATH = os.path.join(RESULTS_DIR, "conversations.jsonl")
@@ -53,7 +53,7 @@ conversations = load_conversations(CONVERSATIONS_PATH)
 print(len(conversations), "conversations,", len({r["dialogue_id"] for r in conversations}), "dialogues")
 
 # %% [markdown]
-# _Text to write (Goktug): one dialogue with both Experts as an example, and what to look at in it._
+# _Text to write (Dan): one dialogue with both Experts as an example, and what to look at in it._
 
 # %%
 for record in conversations[:2]:

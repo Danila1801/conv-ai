@@ -11,6 +11,7 @@ Changed on 4 Dec. The owners are the same as in the proposal of 25 Nov. The date
 - All three of us read the whole notebook before we hand in.
 - Each notebook section is its own file while we work (`notebook/README.md` has the list), so two people never edit the same file. One script joins them into the single .ipynb at the end.
 - The text of the notebook is written by us. The rubric gives 0 points for presentation if the content is AI-generated.
+- On 4 Dec Goktug gave the text cells of his sections (setup, methodology, running the conversations) to Dan. Goktug keeps the code of these sections and explains it in the defence. Dan now writes the text of sections 2 to 7 and 9.
 
 ## Who owns what
 
@@ -45,8 +46,8 @@ Both Claude sessions start at the same time. Nothing below waits for the other s
 | I | Rating guide and rating sheet | Antonia | Dan | One page that says what each score means, with two examples. A sheet we can fill in without seeing which Expert it was | Sat 5 Dec |
 | J | Human ratings | all three | | Each of us has rated the same 30 conversations (about an hour) | Sun 6 Dec |
 | K | Agreement between us and with the judge | Antonia | Dan (code) | Numbers and a short text on where we agree and where not | Mon 7 Dec |
-| L | Text: introduction and setup | Antonia | Goktug | Written, fits the notebook structure from the assignment | Mon 7 Dec |
-| M | Text: methodology | Goktug | Antonia | Each agent described with its reason and parameter values | Mon 7 Dec |
+| L | Text: introduction | Antonia | Goktug | Written, fits the notebook structure from the assignment | Mon 7 Dec |
+| M | Text: setup, methodology and running the conversations (the text cells of `02_setup.py`, `04_methodology.py`, `05_run.py`) | Dan | Goktug (owns the code, explains it), Antonia | Each agent described with its reason and parameter values. Every choice linked to course material. No "Text to write" line left | Mon 7 Dec |
 | N | Text: experimental setup and results | Dan | Antonia | Data, stopping, metrics described. Results with figures and tables | Mon 7 Dec |
 | O | Text: conclusions (findings, lessons, future work) | Antonia drafts | all | Three paragraphs, as the assignment asks | Tue 8 Dec |
 | P | Reference check | Antonia | | Every cited source opened. Authors, year, venue and the claim checked against the source | Tue 8 Dec |
