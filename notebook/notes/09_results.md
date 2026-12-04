@@ -2,7 +2,7 @@
 
 Working material, not part of the hand-in. Facts for the text cells. The text itself is Dan's, in his own words.
 
-**All numbers below are from the test run of 4 Dec (pilot 3): 6 dialogues x 2 Experts, on a CPU. They are here to show what the cells print. Replace every number after the full run.**
+**Parts 1 and 2 have the numbers of the full run of 4 Dec (`results/conversations.jsonl`, 60 dialogues x 2 Experts, Kaggle T4 GPU). `python notebook/tests/test_full_run.py` prints them again. Parts 3 and 4 have no real numbers yet: the judge has not run on the full run, and nobody has rated.**
 
 ## Part 1: how to read the table (section 6.1)
 
@@ -16,19 +16,22 @@ Working material, not part of the hand-in. Facts for the text cells. The text it
 - The second table (`stops`) says per Expert how many conversations ended by the answer tag, how many by the cap, and in how many a message broke the format.
 - The two printed lines are about Expert B only: how much of the relevant text its 10 sentences held.
 
-Test-run numbers (pilot 3, 6 dialogues):
+The table of the full run (60 dialogues, each with both Experts):
 
 | metric | A mean | A median | B mean | B median | mean of B - A | B lower | B higher |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | messages | 3.0 | 3.0 | 3.0 | 3.0 | 0.0 | 0 | 0 |
-| tokens | 123.2 | 130.5 | 93.8 | 96.5 | -29.3 | 5 | 1 |
-| beginner_tokens | 54.3 | 54.5 | 45.5 | 46.0 | -8.8 | 5 | 1 |
-| expert_tokens | 68.8 | 66.5 | 48.3 | 50.5 | -20.5 | 5 | 1 |
-| expert_prompt_tokens | 1293.0 | 1242.5 | 685.0 | 647.0 | -608.0 | 6 | 0 |
-| seconds | 53.5 | 54.9 | 37.7 | 39.1 | -15.9 | 5 | 1 |
+| tokens | 119.8 | 119.5 | 105.6 | 104.5 | -14.2 | 42 | 18 |
+| beginner_tokens | 53.7 | 52.5 | 49.5 | 48.0 | -4.2 | 33 | 26 |
+| expert_tokens | 66.1 | 66.0 | 56.1 | 54.0 | -10.0 | 40 | 19 |
+| expert_prompt_tokens | 1235.5 | 1206.0 | 559.5 | 546.5 | -676.0 | 60 | 0 |
+| seconds | 10.3 | 9.9 | 8.1 | 8.0 | -2.2 | 47 | 12 |
 
-- All 12 conversations stopped by the answer tag, none by the cap, no format problem.
-- Expert B got 74% of the relevant review sentences on average over the dialogues. All of them in 3 of 6 dialogues, none in 1 (dialogue 2122, 0 of 5).
+- All 120 conversations stopped by the answer tag, none by the cap, no format problem.
+- Expert B got 81% (80.7%) of the relevant review sentences on average over the dialogues. All of them in 33 of 60 dialogues, at least half but not all in 21, less than half in 6, of which none in 2 (dialogues 862 and 5345).
+- The final reply has 39 words on average with Expert A and 36 with Expert B (counted by splitting at spaces, not by the notebook).
+
+For comparison, the test run of 4 Dec (pilot 3, 6 dialogues, on a CPU) gave 123.2 and 93.8 tokens and 74% of the relevant sentences. The direction is the same, the difference in tokens is smaller in the full run.
 
 ## Part 2: what the figure shows, and what to discuss
 
@@ -38,13 +41,27 @@ The figure has three parts:
 - Middle: the same for the tokens in the Expert's prompt.
 - Right: how many conversations had 3, 5 or 7 messages, per Expert. Blue is Expert A, green is Expert B.
 
-Things the test run suggests. Check each one against the full run before you write it:
+What the full run shows. Each point is a count from the file, not a judgement of quality:
 
-- Every conversation had 3 messages: the Beginner quotes the dialogue, the Expert answers, the Beginner writes the reply. The Beginner never asked a follow-up question. So the number of turns is the same for both Experts and says nothing about the difference between them. This is a result to discuss, not to hide: the assignment asks for turns, we report them, and the tokens show the difference that the turns do not.
-- Expert B's prompt is about half the size of Expert A's (685 against 1293 tokens). That is by design: B gets 10 sentences, A gets all reviews.
-- With Expert B less text was written, by the Expert and also by the Beginner.
+- Every conversation has 3 messages: the Beginner quotes the dialogue, the Expert answers, the Beginner writes the reply. The Beginner never asked a follow-up question, in 120 of 120 conversations. So the number of turns is the same for both Experts and says nothing about the difference between them. This is a result to discuss, not to hide: the assignment asks for turns, we report them, and the tokens show the difference that the turns do not.
+- Expert B's prompt is less than half the size of Expert A's (560 against 1236 tokens), in all 60 dialogues. That is by design: B gets 10 sentences, A gets all reviews.
+- With Expert B less text was written: 14.2 tokens less per conversation on average. It is not a rule: B wrote less in 42 dialogues and more in 18. Most of the difference is in the Expert's own message (10.0 tokens), less in the Beginner's (4.2).
 - Less text is not the same as a better reply. Whether the shorter replies are as good is for the judge and for our own ratings (sections 6.2 and 6.3).
-- The retrieval missed all relevant sentences in one of six dialogues. Goktug's session read the reply there as thin. After the judge has run: compare the judge's scores for Expert B where `gold_found` is low and where it is high.
+- In the left part of the figure the dots are spread wide around the dashed line. In the middle part all 60 dots lie far under it. So the saving in what the Expert has to read is sure, the saving in what is written is small and differs per dialogue.
+
+Where the search of Expert B misses, and a likely reason (counted by Dan's session on 4 Dec with a short script over the file, not by the notebook):
+
+- In 7 of the 60 dialogues the user's last message names the place, for example "Does Curry Prince offer patrons nice views?". In these 7 the search found 28% of the relevant sentences on average, all of them in 0 dialogues, less than half in 5.
+- In the other 53 dialogues it found 88% on average, all of them in 33, less than half in 1.
+- The 10 sentences Expert B got explain it. Where the message names the place, 7.6 of the 10 sentences name the place too, on average. Where it does not, 0.9 do. The search looks for sentences close to the message, and a sentence like "Last Friday, my coworkers and I visited CURRY PRINCE" is close to a message with "Curry Prince" in it, whatever the user asked about.
+- This is a count on 7 dialogues. It fits what the two worst cases show, it is not a proof.
+
+Two dialogues to quote, both with 0 relevant sentences among the 10:
+
+- Dialogue 862, "Does Curry Prince offer patrons nice views?". The one relevant sentence is "The first positive was the view." All 10 sentences Expert B got name the restaurant, none is about the view. Reply with B: "Unfortunately, there is no information in the reviews about whether Curry Prince offers patrons nice views." Reply with A says reviewers mention the view as a positive. Here B's reply is wrong because of the search, and it is honest about what it saw.
+- Dialogue 5345, "Is the service at Charlie Chan known as being good?". Six relevant sentences, none among the 10. Reply with B: "Charlie Chan is generally praised for its high-quality service and affordable menu, but one review mentioned a negative experience." None of the 10 sentences is about the service (one says "a high-quality Chinese restaurant with affordably priced food and drinks"). So this reply sounds right and is not backed by what the Expert was given. The judge sees the relevant sentences, not the 10 sentences, so it cannot notice this.
+
+Replies that say the reviews do not mention the topic (a rough word search, it can miss or over-count): 5 with Expert B (dialogues 862, 957, 1639, 2321, 3965) and 1 with Expert A (dialogue 1840). Goktug's session also counted 5 and 1 (`notebook/notes/05_run.md`). After the judge has run: look at its aspect accuracy and "fulfilled" for these six.
 
 What we expected (from `DESIGN.md`, section 3, read it for the exact words): if the result differs from it, the rubric wants a reflection on why.
 
@@ -57,9 +74,10 @@ What we expected (from `DESIGN.md`, section 3, read it for the exact words): if 
 ## Checked and not checked (4 Dec)
 
 - `python notebook/tests/test_metrics.py figure.png` runs the cells on the test-run file, compares the table with numbers counted by hand, and saves the figure. It passes. A dialogue with one conversation missing is left out of the pairs (tested with 11 of the 12 conversations).
-- Dan's session looked at the figure made from the test-run file. Labels do not overlap.
-- Not checked: the full run. With 60 dialogues the dots can lie on top of each other, look at the figure again then.
-- Parts 3 and 4 below (6.2 and 6.3) have no real numbers yet. The judge has not run on real conversations, and nobody has rated.
+- `python notebook/tests/test_full_run.py figure.png` runs the cells on the full run. Every mean is counted a second time from the lines of the file, and the two counts agree. It passes.
+- Dan's session looked at the figure made from the full run. With 60 dialogues the dots do not hide each other, and no label overlaps. The right part has one pair of bars at 3 messages and zeros at 5 and 7.
+- The counts about the place name and the "not mentioned" replies were made once with a short script. They are not in the notebook and not in a test. If one of them goes into the text, count it again in a notebook cell, so the reader can see where it comes from.
+- Parts 3 and 4 below (6.2 and 6.3) have no real numbers yet. The judge has not run on the full run, and nobody has rated.
 
 ## Part 3: what the judge says (section 6.2). Writer: Dan
 
