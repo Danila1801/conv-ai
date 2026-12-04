@@ -15,10 +15,10 @@ For every choice in `DESIGN.md` this table names the course material behind it. 
 | 3 | A follow-up question is allowed (1) | Lecture 1 | page 6 | Side sequences: detours for clarifications and corrections | 25 Nov |
 | 4 | The Beginner shows it understood before the end (1) | Lecture 1 | page 16 | Grounding: a contribution has a presentation phase by the speaker and an acceptance phase by the hearer | 25 Nov |
 | 5 | Replies are short and only from the reviews (1, 3) | Lecture 1 | page 13 | Grice's maxims: quality (truthful, with evidence) and quantity (as informative as needed) | 25 Nov |
-| 6 | The whole dialogue is in message 1, and the Beginner says what the user wants (1) | Lecture Transformers, Post-training and Alignment, 20 Nov | page 36 | Over 15 LLMs and 6 tasks, performance fell from 90% to 65% when the instructions came over several turns. Full information in one message restored it | 25 Nov, slide only |
+| 6 | The whole dialogue is in message 1, with the user's last message repeated on its own line (1) | Lecture Transformers, Post-training and Alignment, 20 Nov | page 36 | Over 15 LLMs and 6 tasks, performance fell from 90% to 65% when the instructions came over several turns. Full information in one message restored it | 25 Nov and 4 Dec, slide only |
 | 7 | Risk that the Beginner just agrees (1) | same lecture | pages 30 and 31 | Sycophancy: assistants tend to agree with the user's view. The slides are about a model and a human user. That it also happens between our two agents is our own guess, and the pilot has to show it | 25 Nov, slide only |
 | 8 | The Expert gets reviews in its prompt (2) | Notebook 1, Notebook 4 | N1: Q3, `get_reviews`. N4: `knowledge2sources` | The course gives the model the review sentences from `knowledge.json` | 25 Nov |
-| 9 | Expert A zero-shot, Expert B chain-of-thought (3) | Prompting lecture, 18 Nov. Notebook 4 | pages 19 and 27. N4: Q1 to Q4 | Zero-shot and few-shot prompts. Chain-of-thought splits a task into simpler steps. N4 asks for the answer inside `<output>` tags | 25 Nov |
+| 9 | Expert A is zero-shot. The Beginner's prompt has one example (1, 3) | Prompting lecture, 18 Nov | pages 19, 20 and 46 | Page 19: zero-shot, one-shot and few-shot prompts. Page 20: the largest gain usually comes from the first example. Page 46: "One example is worth 100 instructions in the prompt" | 4 Dec |
 | 10 | Prompting, not fine-tuning, for both Experts (3) | Prompting lecture | page 53, pages 9 to 11 | "Use fine tuning when appropriate, try well engineered prompts first". Pros and cons of fine-tuning | 25 Nov |
 | 11 | The Notebook 2 adapter does not fit an Expert that reads reviews (3) | Notebook 2 | text above `reformat_dataset` | The training examples hold only the dialogue and the response, no reviews | 25 Nov |
 | 12 | Tree of Thoughts is too slow here (3) | Notebook 4 | Tree-of-Thoughts section, intro text | About 30 model calls per dialogue with the default settings | 25 Nov |
@@ -39,8 +39,13 @@ For every choice in `DESIGN.md` this table names the course material behind it. 
 | 27 | Spearman correlation (9) | Notebook 3 | Q7 | Spearman between metric pairs | 25 Nov |
 | 28 | The human sample follows from the judge's results (9) | Assignment text on Canvas | requirement on subjective metrics | The selection for manual evaluation has to be motivated by the automated findings | 24 Nov |
 | 29 | It runs on Kaggle (10) | Course intro, 28 Oct | page 21 | The notebooks are designed for Kaggle, 30 GPU hours per week | 25 Nov |
+| 40 | Expert B gets only the closest review sentences (3) | Lecture 9, Retrieval, 25 Nov | page 7 | Even if all documents could be given to an LLM, it has a limited attention span, so the information has to be filtered first to what helps most | 4 Dec |
+| 41 | Expert B is built as retrieval plus generation (3) | Lecture 9 | pages 26 and 28 | Page 26: RAG has two parts, retrieval and generation, and the retrieved text is put in the prompt with the question. Page 28: the typical build embeds the question and the documents and searches by similarity | 4 Dec |
+| 42 | Expert A as the case with noise in the knowledge (3) | Notebook 5 | section 4, Q7 and Q8 | Q7 uses half of the knowledge pieces, Q8 doubles them with pieces from another dialogue, and both ask how the scores change | 4 Dec |
 
 "Slide only" means we read the lecture slide. The paper the slide cites was not opened.
+
+Rows 40 to 42 were added on 4 Dec with draft 3 of `DESIGN.md`. Draft 2 had a chain-of-thought Expert B (Prompting lecture, page 27, and Notebook 4, Q1 to Q4). That choice was dropped after pilot 1, so its row is gone.
 
 ## 2. Reading list
 
@@ -68,3 +73,7 @@ Left to do before these become references in the notebook:
 | 37 | Dialogues come from the test split (6) | Measured: train contains all 2,129 validation dialogues. `research/sources/split-overlap.txt` |
 | 38 | All reviews of a place fit in the prompt (2) | Measured: 478 to 1,243 words per place, median 760 |
 | 39 | 1,762 usable test dialogues, 74% hotel (6) | Measured. `research/sources/pool-count.txt` |
+| 43 | The Beginner writes the final reply (1) | Pilot 1, 17 conversations. `results/pilot/pilot1-findings.md`, question 6. The replies were read by the assistant, not rated by us |
+| 44 | Message 1 is fixed text (1) | Pilots 2 and 3a: the model-written sentence in message 1 was off in 7 of 22 conversations. `results/pilot/pilot2-findings.md` |
+| 45 | Expert B is retrieval, with 10 sentences (3) | Pilot 2 compared three candidates on 3 dialogues. Measured on the 60 dialogues of the run: the 10 closest sentences hold 81% of the relevant sentences. `results/pilot/pilot2-findings.md` |
+| 46 | The sentence encoder `all-MiniLM-L6-v2` (3, 4) | The library is the course's: Notebook 5 installs `sentence-transformers` "to calculate cosine similarities between sentences" (install cell, checked 4 Dec). The model itself is not named in the course material and its model card is not opened yet. It was used because it is small and runs on a CPU. To do before it is named in the notebook |

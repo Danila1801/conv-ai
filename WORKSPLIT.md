@@ -26,8 +26,8 @@ Both Claude sessions start at the same time. Nothing below waits for the other s
 
 | Who | Starts with | Branch | Files | Needs from the other side |
 | --- | --- | --- | --- | --- |
-| Goktug's session | D, E: the agents and the loop with the prompts from pilot 2. Then H, the full run | `wp-d-agents` | `notebook/sections/02_setup.py`, `04_methodology.py`, `05_run.py` | The list of 60 dialogue ids (C). Until it is there, `pick_dialogues(60, 3407)` from `pilot/pilot_v2.py` gives the same list |
-| Dan's session | C: the data section and the fixed list of 60 dialogues. Then F, the counted metrics, then G, the judge | `wp-c-data`, `wp-f-metrics`, `wp-g-judge` | `notebook/sections/03_data.py`, `06_metrics.py`, `07_judge.py`, `results/dialogue_ids.json` | Nothing to start. F and G are built on `results/pilot/pilot2_conversations.jsonl`, which has the final file format |
+| Goktug's session | D, E: the agents and the loop with the prompts from pilot 2. Then H, the full run | `wp-d-agents` | `notebook/sections/02_setup.py`, `04_methodology.py`, `05_run.py` | The list of 60 dialogue ids and `03_data.py` (C). Both are there since 4 Dec (`wp-c-data`) |
+| Dan's session | C: the data section and the fixed list of 60 dialogues. Then F, the counted metrics, then G, the judge | `wp-c-data`, `wp-f-metrics`, `wp-g-judge` | `notebook/sections/03_data.py`, `06_metrics.py`, `07_judge.py`, `results/dialogue_ids.json` | Nothing to start. F and G are built on `results/pilot/pilot3_conversations.jsonl`, which has the final file format |
 | Antonia | I: the rating guide and the rating sheet. Then the introduction | | `notebook/sections/01_introduction.md`, `docs/rating-guide.md` | The four criteria are in `DESIGN.md`, section 8 |
 
 ## Work packages
