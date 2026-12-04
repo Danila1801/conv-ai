@@ -2,6 +2,37 @@
 
 Newest entry on top. One entry per working session. Keep entries short.
 
+## Fri 4 Dec 2026, Dan's Claude session (Claude Code, Dan's laptop)
+
+**Done**
+- Read the whole repo, both pull requests, `DESIGN.md`, `pilot/pilot.py` and the judge cell of Notebook 3. Wrote a plan for finishing by Wed 9 Dec. Dan approved it.
+- Started the pilot on Kaggle through the API: `pilot/pilot.ipynb` unchanged, as a private notebook on Dan's account (`danilapopusoi/convai-g7-pilot`, version 1, GPU T4 x2, internet on), pushed at 13:40.
+- New branch `wp-cfg-evaluation`, cut from `wp-a-design`. Dan's packages (C, F, G, and the code for I and K) go here.
+- `coordination/STATUS.md`: Dan's rows, new dates, the requests to Goktug's session and to Antonia, four decisions by Dan.
+- A comment on pull requests #1 and #2, and one issue per thing a person has to do.
+
+**Found**
+- `main` has no project files, because #1 and #2 were never merged. Nothing was pushed between 25 Nov and 4 Dec.
+- The TA questions were not asked (Dan, 4 Dec: nothing happened outside the repo). So the defaults in `docs/ta-questions.md` apply.
+- The repo is public. `course/` with the teachers' slides is public too.
+- The Kaggle command line tool (version 2.2.5) starts a run with `kaggle kernels push` and fetches the output with `kaggle kernels output`. Nobody has to click.
+- `pilot/pilot.py` sets the seed once at the start, so the text of a conversation depends on what ran before it (see Requests in `STATUS.md`).
+
+**Checked**
+- `pilot/pilot.ipynb` is the same as a fresh build from `pilot/pilot.py` (17 cells, same text).
+- Kaggle accepted the push. Status right after: queued.
+- `.env` is ignored by git (`git check-ignore`).
+
+**Not checked**
+- The pilot has not finished. Nothing is known yet about the six pilot questions.
+- No code for C, F or G exists yet.
+- Whether `kaggle kernels output` also returns the run notebook with its outputs.
+
+**Next**
+- Fri 4 Dec evening: pilot results into `results/pilot/` with a findings file. C, F, G and the code for the rating sheet and the agreement numbers, first on the fake model's output. One script that runs the whole chain.
+- Sat 5 Dec: who writes the final reply is decided by 12:00. Full run and judge on Kaggle. Rating sheet out.
+- Sun 6 Dec: all three rate. Agreement numbers and the results text.
+
 ## Wed 25 Nov 2026 (session 4), Goktug's Claude session (claude.ai, cloud)
 
 **Done**
