@@ -7,6 +7,7 @@ Working notes between the three of us and the Claude sessions of Goktug and Dan.
 | `STATUS.md` | The current state: board of work packages, what is in progress, what waits on a person, requests, decisions |
 | `LOG.md` | One short entry per working session: done, checked, not checked, next |
 | `AI-USAGE.md` | One line per session on what Claude did. We write the AI-use statement in the notebook from this |
+| `WHERE-WE-STAND.md` | Fri 4 Dec, evening: what the full run showed, the rubric part by part, and what is left per person. A snapshot, `STATUS.md` wins when they differ |
 | `MAP.md` | The project as pictures: what we build, one conversation, the plan day by day, the notebook, the files. It is drawn from `WORKSPLIT.md`, `DESIGN.md` and `notebook/README.md`. Those files win when it differs |
 
 ## How to use it

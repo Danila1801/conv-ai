@@ -2,6 +2,22 @@
 
 Newest entry on top. One entry per working session. Keep entries short.
 
+## Fri 4 Dec 2026, Goktug's Claude session (claude.ai, cloud), fifth hand-over
+
+**Done**
+- Merged the pull request of `wp-h-results` into `main`, because Goktug asked for it. `results/conversations.jsonl` is on `main`.
+- `coordination/WHERE-WE-STAND.md`: what the full run showed, the rubric part by part, what is left per person, the risks. In plain words, for all three. Linked from `README.md` and `coordination/README.md`.
+
+**Checked**
+- The judge's download address (`raw.githubusercontent.com/.../main/results/conversations.jsonl`) serves the file, and `check_results.py` passes on the downloaded copy.
+- Every number in `WHERE-WE-STAND.md` comes from `results/conversations.jsonl`, `notebook/notes/05_run.md` or `check_text_cells.py` (24 empty text cells today).
+
+**Not checked**
+- The judge has not run. Nothing about the quality of the replies is known yet.
+
+**Next**
+- Dan: the judge. All: Sunday's ratings. See `WHERE-WE-STAND.md`.
+
 ## Fri 4 Dec 2026, Goktug's Claude session (claude.ai, cloud), fourth hand-over
 
 **Done**
