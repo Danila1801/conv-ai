@@ -14,23 +14,14 @@ This page is a picture of `WORKSPLIT.md`, `DESIGN.md` and `notebook/README.md`. 
 
 The colours mean the same in pictures 1 to 4:
 
-```mermaid
-%%{init: {"theme": "base", "flowchart": {"wrappingWidth": 300}, "themeVariables": {"primaryColor": "#FFFFFF", "primaryTextColor": "#17231F", "primaryBorderColor": "#2C6E5F", "lineColor": "#2C6E5F", "clusterBkg": "#F2F5F3", "clusterBorder": "#B7CCC5", "edgeLabelBackground": "#F2F5F3", "titleColor": "#17231F"}}}%%
-flowchart LR
-    g["Goktug"] ~~~ d["Dan"] ~~~ a["Antonia"] ~~~ x["all three"] ~~~ f[("a file")]
-    classDef goktug fill:#17231F,stroke:#2C6E5F,color:#FFFFFF
-    classDef dan fill:#2C6E5F,stroke:#2C6E5F,color:#FFFFFF
-    classDef antonia fill:#A9D1C5,stroke:#2C6E5F,color:#17231F
-    classDef all fill:#FFFFFF,stroke:#2C6E5F,color:#17231F,stroke-width:2px
-    classDef file fill:#FFFFFF,stroke:#8FB3A8,color:#17231F,stroke-dasharray:4 3
-    class g goktug
-    class d dan
-    class a antonia
-    class x all
-    class f file
-```
+| Colour of the box | Whose it is | What they have (`WORKSPLIT.md`) |
+| --- | --- | --- |
+| Dark, almost black | Goktug | The agents and the conversations |
+| Green | Dan | The data and the automatic evaluation |
+| Light green | Antonia | The human evaluation, the references and the framing |
+| White | all three | |
 
-Goktug has the agents and the conversations. Dan has the data and the automatic evaluation. Antonia has the human evaluation, the references and the framing (`WORKSPLIT.md`).
+A shape with a dashed edge is a file.
 
 ## Where we are
 
@@ -105,7 +96,7 @@ flowchart TB
 ## 2. One conversation
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"primaryTextColor": "#17231F", "actorBkg": "#17231F", "actorBorder": "#2C6E5F", "actorTextColor": "#FFFFFF", "actorLineColor": "#2C6E5F", "signalColor": "#2C6E5F", "signalTextColor": "#17231F", "labelBoxBkgColor": "#A9D1C5", "labelBoxBorderColor": "#2C6E5F", "labelTextColor": "#17231F", "loopTextColor": "#17231F", "noteBkgColor": "#FFFFFF", "noteBorderColor": "#2C6E5F", "noteTextColor": "#17231F"}}}%%
+%%{init: {"theme": "base", "sequence": {"mirrorActors": false}, "themeVariables": {"primaryTextColor": "#17231F", "actorBkg": "#17231F", "actorBorder": "#2C6E5F", "actorTextColor": "#FFFFFF", "actorLineColor": "#2C6E5F", "signalColor": "#2C6E5F", "signalTextColor": "#17231F", "labelBoxBkgColor": "#A9D1C5", "labelBoxBorderColor": "#2C6E5F", "labelTextColor": "#17231F", "loopTextColor": "#17231F", "noteBkgColor": "#FFFFFF", "noteBorderColor": "#2C6E5F", "noteTextColor": "#17231F"}}}%%
 sequenceDiagram
     participant C as Code
     participant B as Beginner
@@ -114,14 +105,14 @@ sequenceDiagram
     Note over B: sees the dialogue,<br/>never a review
     Note over E: sees the Beginner's<br/>messages and the reviews
     C->>B: one dialogue from the list of 60
-    B->>E: Message 1, fixed text written by code:<br/>the dialogue, word for word, and<br/>"What do the reviews say about this?"
+    B->>E: Message 1, fixed text by code:<br/>the dialogue, word for word, and<br/>"What do the reviews say about this?"
     E->>B: Message 2: what the reviews say,<br/>in two or three sentences
-    alt the answer covers the user's last message
+    alt the answer is enough
         B->>C: Message 3: the reply for the user,<br/>inside the answer tag
-    else it does not
-        B->>E: Message 3: one short follow-up question
+    else it is not
+        B->>E: Message 3: one follow-up question
         E->>B: Message 4: answer
-        B->>C: Message 5: the reply, or one more round.<br/>Message 7 is the last one<br/>and has to be the reply
+        B->>C: Message 5: the reply, or one more<br/>round. Message 7 is the last one<br/>and has to be the reply
     end
     Note over C: finds the tag,<br/>cuts the reply out,<br/>stops
     end
@@ -193,8 +184,8 @@ flowchart TB
     S ==> DEF
     T --> DEF
     J ~~~ B
-    J ~~~ L
-    J ~~~ M
+    K ~~~ L
+    B ~~~ M
     N ~~~ P
     N ~~~ R
 
@@ -242,7 +233,7 @@ What the sections of the evaluation pass to each other. Every file in the pictur
 
 ```mermaid
 %%{init: {"theme": "base", "flowchart": {"wrappingWidth": 300}, "themeVariables": {"primaryColor": "#FFFFFF", "primaryTextColor": "#17231F", "primaryBorderColor": "#2C6E5F", "lineColor": "#2C6E5F", "clusterBkg": "#F2F5F3", "clusterBorder": "#B7CCC5", "edgeLabelBackground": "#F2F5F3", "titleColor": "#17231F"}}}%%
-flowchart LR
+flowchart TB
     s05["05_run.py<br/>runs the conversations"]
     s06["06_metrics.py<br/>counts"]
     s07["07_judge.py<br/>scores every reply"]
@@ -270,6 +261,9 @@ flowchart LR
 ```mermaid
 %%{init: {"theme": "base", "flowchart": {"wrappingWidth": 300}, "themeVariables": {"primaryColor": "#FFFFFF", "primaryTextColor": "#17231F", "primaryBorderColor": "#2C6E5F", "lineColor": "#2C6E5F", "clusterBkg": "#F2F5F3", "clusterBorder": "#B7CCC5", "edgeLabelBackground": "#F2F5F3", "titleColor": "#17231F"}}}%%
 flowchart TB
+    split["WORKSPLIT.md<br/>who does what,<br/>by when"]
+    status["coordination/STATUS.md<br/>the board, and what<br/>waits on whom"]
+    split --> status
     canvas["Canvas<br/>assignment and rubric"]
     course["course/<br/>slides, papers,<br/>notebooks 1 to 5"]
     brief["docs/project-brief.md<br/>the assignment in our<br/>words, the data facts"]
@@ -281,8 +275,6 @@ flowchart TB
     sections["notebook/sections/<br/>the notebook,<br/>one file per section"]
     results[("results/<br/>saved conversations<br/>and scores")]
     final[("final.ipynb<br/>what we hand in")]
-    split["WORKSPLIT.md<br/>who does what,<br/>by when"]
-    status["coordination/STATUS.md<br/>the board, and what<br/>waits on whom"]
 
     canvas --> brief
     course --> evid
@@ -294,7 +286,6 @@ flowchart TB
     notes --> sections
     sections --> results
     sections --> final
-    split --> status
 
     classDef key fill:#2C6E5F,stroke:#2C6E5F,color:#FFFFFF
     classDef plain fill:#FFFFFF,stroke:#2C6E5F,color:#17231F
