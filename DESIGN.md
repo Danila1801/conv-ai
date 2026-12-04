@@ -91,7 +91,7 @@ We only use dialogues about one place whose knowledge is reviews (no FAQs). Ther
 
 **Would change it:** if the group prefers a prompting-only pair (the assignment says "consider using different fine-tuning or prompting approaches"). Then thinking mode is the fallback. The file format stays the same.
 
-**Not opened yet:** the model card of the sentence encoder. It has to be read before it is named in the notebook.
+**The sentence encoder.** `sentence-transformers/all-MiniLM-L6-v2`. Its model card (opened 4 Dec) says it is meant for information retrieval and sentence similarity, gives vectors of 384 numbers, and cuts text off after 256 word pieces. Our longest review sentence has 62 (measured), so nothing is cut off. It is small enough for a CPU. The library is the one Notebook 5 installs for cosine similarity between sentences. The model is our pick, it is not named in the course material.
 
 ## 4. Model and settings
 
@@ -162,7 +162,7 @@ Only if there is time: ROUGE-L and BERTScore of the final reply against the data
 | Sentiment accuracy | 1 to 5 | The share of positive and negative opinion in the reply matches the reviews |
 | Request fulfilled | yes or no | The reply answers what the user asked, and what it says agrees with the reviews |
 
-The judge sees the dialogue with the user, the review sentences the dataset marks as relevant, and the final reply. One criterion per call. The answer comes as JSON inside `<JSON>` tags, as in Notebook 3. If it cannot be parsed we ask once more, then count it as missing.
+The judge sees the dialogue with the user, the review sentences the dataset marks as relevant, and the final reply. It is not told which Expert the reply came from. One criterion per call. The answer comes as JSON inside `<JSON>` tags, as in Notebook 3. If it cannot be read we ask once more: the judge decodes greedily, so the same call would give the same answer, and the second try therefore shows the judge its own answer and says that it could not be read. After that it counts as missing. The appropriateness question asks if the reply fits "as a turn of the service that speaks to the user" (added 4 Dec, because the pilot replies read like a report on the reviews).
 
 **Why.**
 1. Notebook 3's judge gives one "coherence" score from the user input and the reply. The assignment also wants "how often the request was fulfilled", and that cannot be judged without the reviews.
@@ -177,7 +177,7 @@ The judge sees the dialogue with the user, the review sentences the dataset mark
 
 **Chosen.**
 - All three of us rate the same 30 conversations: 15 dialogues, each with Expert A and Expert B (our setting).
-- We pick them after the judge has scored everything: the 10 dialogues where the judge's scores for A and B differ most, and 5 at random from the rest.
+- We pick them after the judge has scored everything: the 10 dialogues where the judge's scores for A and B differ most, and 5 at random from the rest. "Differ most" is counted like this (our setting, in `08_human_eval.py`): the differences of the three 1 to 5 scores are added up, and a different answer to "request fulfilled" adds 4, as much as a score going from 5 to 1.
 - The order is shuffled and the sheet does not say which Expert it was.
 - Same four criteria and scales as the judge.
 - Agreement on yes/no: Cohen's kappa for each pair of raters, and for our majority vote against the judge. Agreement on 1 to 5: Spearman correlation for each pair of raters, and for our mean score against the judge.
@@ -221,4 +221,4 @@ Draft 2 listed six things only a pilot could settle. The answers, with where the
 
 ## 13. Where the choices come from
 
-`docs/evidence.md` has one row per choice: the source, the page or cell, what it says, and when we checked it. Canvas files (lectures, notebooks, the assignment) come first, then the reading list. Left to confirm: the volume and pages of Deriu et al. on the publisher's page, and the model card of the sentence encoder.
+`docs/evidence.md` has one row per choice: the source, the page or cell, what it says, and when we checked it. Canvas files (lectures, notebooks, the assignment) come first, then the reading list. Left to confirm: the volume and pages of Deriu et al. on the publisher's page.

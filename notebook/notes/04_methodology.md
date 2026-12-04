@@ -45,13 +45,12 @@ The reasons are in `DESIGN.md`, sections 1, 3 and 5. The numbers are from the pi
 ## Not checked
 
 - Nobody has rated the pilot replies. Every "better" or "worse" above is the assistant's reading.
-- The model card of the sentence encoder is not opened.
 - 10 sentences was chosen from the recall numbers above, not from a comparison of final replies.
 
 ## A grader could ask
 
 - Why does the Beginner not write its first message itself? Is it still an LLM agent? (It writes every later message: the follow-up or the reply. The assignment allows quoting.)
 - Is Expert B a different agent or only a different input? (Same model and instruction. The difference is retrieval against the full text, which Lecture 9 treats as a design choice of its own.)
-- Why 10 sentences? Why this encoder? (Recall numbers. Small and runs on Kaggle. The card still has to be read.)
+- Why 10 sentences? Why this encoder? (Recall numbers. The encoder is small, runs on Kaggle, and its model card says it is meant for retrieval and sentence similarity. `docs/evidence.md`, row 46.)
 - What happens when the retrieval misses? (In one of six pilot dialogues none of the relevant sentences was found. Expert B's answer was then thin: only that the place is in the city centre.)
 - Why a tag and not a judge model that decides when to stop? (`DESIGN.md` section 5.)

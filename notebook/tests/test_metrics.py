@@ -18,8 +18,23 @@ PILOT_FILE = os.path.join("results", "pilot", "pilot3_conversations.jsonl")
 with open(PILOT_FILE, encoding="utf-8") as f:
     conversations = [json.loads(line) for line in f if line.strip()]
 
-# what the sections before 06 give: the conversations and the cap on the number of messages
-nb = load(["06_metrics.py", "09_results.py"], {"conversations": conversations, "MAX_MESSAGES": 7})
+
+
+def start(records):
+    """What the other sections give to 06 and 09: the conversations, the cap on the number of messages,
+    and (for the later parts of 09) judge scores and the sheet. The judge scores here are made up: 4, 4, 4, yes."""
+    import tempfile
+
+    import pandas as pd
+    judge_scores = pd.DataFrame([{"dialogue_id": r["dialogue_id"], "expert": r["expert_version"], "appropriateness": 4,
+                                  "aspect_accuracy": 4, "sentiment_accuracy": 4, "fulfilled": 1} for r in records])
+    names = ["appropriateness", "aspect_accuracy", "sentiment_accuracy", "fulfilled"]
+    return {"conversations": records, "MAX_MESSAGES": 7, "os": os, "judge_scores": judge_scores,
+            "JUDGE_CRITERIA": dict.fromkeys(names, ""), "YES_NO_CRITERIA": names[3:], "SCORE_CRITERIA": names[:3],
+            "key_rows": [], "HUMAN_DIR": tempfile.mkdtemp()}
+
+
+nb = load(["06_metrics.py", "09_results.py"], start(conversations))
 metrics, summary, stops, pairs = nb["metrics"], nb["summary"], nb["stops"], nb["pairs"]
 
 # 06: one row per conversation
@@ -43,11 +58,11 @@ assert summary.loc["messages", "A mean"] == 3 and summary.loc["messages", "B mea
 assert list(stops["stopped_by_tag"]) == [6, 6] and list(stops["stopped_by_cap"]) == [0, 0]
 
 if len(sys.argv) > 1:
-    nb["plt"].savefig(sys.argv[1], dpi=110)
+    nb["plt"].figure(1).savefig(sys.argv[1], dpi=110)    # figure 1 is the one of the counted metrics
     print("figure saved as", sys.argv[1])
 
 # a dialogue with only one of its two conversations is left out of the pairs, not counted as a zero
-nb = load(["06_metrics.py", "09_results.py"], {"conversations": conversations[:-1], "MAX_MESSAGES": 7})
+nb = load(["06_metrics.py", "09_results.py"], start(conversations[:-1]))
 assert len(nb["metrics"]) == 11 and len(nb["pairs"]) == 5
 
 print("OK: 06_metrics.py and 09_results.py give the numbers counted by hand in", PILOT_FILE)

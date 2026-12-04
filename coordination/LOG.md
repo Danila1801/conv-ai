@@ -2,6 +2,51 @@
 
 Newest entry on top. One entry per working session. Keep entries short.
 
+## Fri 4 Dec 2026, Dan's Claude session, sixth hand-over (code for 6.2 and K)
+
+**Done**
+- `notebook/sections/09_results.py`, part 6.2: the judge's answers per Expert with the difference per dialogue, the judge's means for Expert B split by whether its 10 sentences held all relevant sentences, and one figure.
+- `09_results.py`, part 6.3 (code for K): reads our three sheets, checks them, and gives for each pair of us and for us against the judge the share of equal yes or no answers, Cohen's kappa, and Spearman for the three scores. A second table compares our means and the judge's means per Expert on the rated conversations.
+- `notebook/tests/test_agreement.py`, and `test_metrics.py` changed so it gives 09 what the later parts need. `notebook/notes/09_results.md` has parts 3 and 4 (part 4 in plain words for Antonia).
+- `notebook/run_judge.ipynb` prints the most GPU memory used in its last cell (asked for by Goktug's session).
+- The branch is built on top of `wp-h-full-run`.
+
+**Checked**
+- All four section tests pass: `test_metrics.py`, `test_judge.py`, `test_rating_sheet.py`, `test_agreement.py`.
+- `test_agreement.py`, with made-up ratings for which the answer is known: two identical sheets give kappa 1 and Spearman 1, a mirrored sheet gives Spearman -1, two sheets with the same yes or no in 24 of 30 rows give a share of 0.8 and kappa 0.6. Missing sheets do not stop the notebook. A score of 7 stops it and names the rater.
+- Dan's session looked at the figure of 6.2 (made from made-up scores). The legend does not cover a bar.
+- All sections build into one notebook, nbformat accepts it, the code cells parse. Keyboard check passes on every changed file.
+
+**Not checked**
+- Real judge scores and real ratings. Every number in these tests is made up.
+- The judge model has still not answered one question: the first run was still in the Kaggle queue when this was written (pushed 15:15).
+- The whole notebook was built and parsed, not run from top to bottom on Kaggle.
+
+**Next**
+- When `results/conversations.jsonl` is on `main`: the judge on it, then the metrics, the sheet, and the real numbers in the notes.
+
+## Fri 4 Dec 2026, Goktug's Claude session (claude.ai, cloud), third hand-over
+
+**Done**
+- H: Goktug started the full run on Kaggle himself (Fri 4 Dec, a day early). This session did not start or see that run.
+- `notebook/tests/check_results.py`: checks the file of the full run before the metrics, the judge and the ratings are built on it.
+- Opened the model card of `sentence-transformers/all-MiniLM-L6-v2` and wrote what it says into `docs/evidence.md` (row 46), `DESIGN.md` section 3 and the notes.
+- `DESIGN.md`, sections 8 and 9: the judge's second try, the words added to the appropriateness question, and how "differ most" is counted, as Dan's session built them.
+
+**Checked**
+- `check_results.py` on `results/pilot/pilot3_conversations.jsonl`: passes with the six pilot ids. It stops with an error for the list of 60 (57 dialogues missing), for a file cut off in the last line, and for the older format of pilot 3b.
+- The model card was read in full. Measured on the 60 dialogues: the longest review sentence has 62 word pieces and the longest user message 26. The card's limit is 256.
+- The DESIGN changes were read against `07_judge.py` and `08_human_eval.py` on `wp-i-rating-sheet`.
+- Keyboard check on every changed file.
+
+**Not checked**
+- The full run itself. Its file has not reached this session. Which copy of the notebook runs on Kaggle (before or after the second pull request of `wp-c-data`) is not known here. `check_results.py` compares the dialogues with `results/dialogue_ids.json` in both cases.
+- No section code changed, so the loop test was not run again.
+
+**Next**
+- When the run is done: the file goes through `check_results.py` and to `main` in a pull request of its own, so the judge can start.
+- This branch is built on top of `wp-i-rating-sheet`. Merge the pull requests of `wp-c-data`, `wp-f-metrics`, `wp-g-judge` and `wp-i-rating-sheet` first, in that order.
+
 ## Fri 4 Dec 2026, Dan's Claude session, fifth hand-over (code for I)
 
 **Done**
