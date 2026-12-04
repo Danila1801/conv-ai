@@ -1,0 +1,429 @@
+{
+ "split": "test",
+ "seed": 3407,
+ "n": 60,
+ "dialogue_ids": [
+  65,
+  112,
+  202,
+  249,
+  508,
+  556,
+  862,
+  937,
+  957,
+  961,
+  1012,
+  1046,
+  1143,
+  1405,
+  1504,
+  1547,
+  1553,
+  1639,
+  1790,
+  1823,
+  1836,
+  1840,
+  2028,
+  2162,
+  2174,
+  2265,
+  2321,
+  2434,
+  2511,
+  2523,
+  2623,
+  2725,
+  2758,
+  2965,
+  2966,
+  3003,
+  3077,
+  3127,
+  3325,
+  3385,
+  3418,
+  3436,
+  3502,
+  3512,
+  3519,
+  3577,
+  3638,
+  3965,
+  3999,
+  4039,
+  4401,
+  4425,
+  4523,
+  4798,
+  4910,
+  4986,
+  5052,
+  5109,
+  5187,
+  5345
+ ],
+ "dialogues": [
+  {
+   "dialogue_id": 65,
+   "domain": "restaurant",
+   "entity_id": "19183",
+   "entity_name": "BEDOUIN"
+  },
+  {
+   "dialogue_id": 112,
+   "domain": "restaurant",
+   "entity_id": "19261",
+   "entity_name": "SAIGON CITY"
+  },
+  {
+   "dialogue_id": 202,
+   "domain": "restaurant",
+   "entity_id": "19272",
+   "entity_name": "PIPASHA RESTAURANT"
+  },
+  {
+   "dialogue_id": 249,
+   "domain": "hotel",
+   "entity_id": "18",
+   "entity_name": "GONVILLE HOTEL"
+  },
+  {
+   "dialogue_id": 508,
+   "domain": "hotel",
+   "entity_id": "6",
+   "entity_name": "ARCHWAY HOUSE"
+  },
+  {
+   "dialogue_id": 556,
+   "domain": "restaurant",
+   "entity_id": "19256",
+   "entity_name": "SALA THONG"
+  },
+  {
+   "dialogue_id": 862,
+   "domain": "restaurant",
+   "entity_id": "19270",
+   "entity_name": "CURRY PRINCE"
+  },
+  {
+   "dialogue_id": 937,
+   "domain": "hotel",
+   "entity_id": "12",
+   "entity_name": "CAROLINA BED AND BREAKFAST"
+  },
+  {
+   "dialogue_id": 957,
+   "domain": "hotel",
+   "entity_id": "22",
+   "entity_name": "HUNTINGDON MARRIOTT HOTEL"
+  },
+  {
+   "dialogue_id": 961,
+   "domain": "hotel",
+   "entity_id": "30",
+   "entity_name": "UNIVERSITY ARMS HOTEL"
+  },
+  {
+   "dialogue_id": 1012,
+   "domain": "hotel",
+   "entity_id": "1",
+   "entity_name": "ACORN GUEST HOUSE"
+  },
+  {
+   "dialogue_id": 1046,
+   "domain": "restaurant",
+   "entity_id": "19259",
+   "entity_name": "DA VINCI PIZZERIA"
+  },
+  {
+   "dialogue_id": 1143,
+   "domain": "hotel",
+   "entity_id": "19",
+   "entity_name": "HAMILTON LODGE"
+  },
+  {
+   "dialogue_id": 1405,
+   "domain": "restaurant",
+   "entity_id": "19229",
+   "entity_name": "ASK RESTAURANT"
+  },
+  {
+   "dialogue_id": 1504,
+   "domain": "restaurant",
+   "entity_id": "14731",
+   "entity_name": "RESTAURANT ALIMENTUM"
+  },
+  {
+   "dialogue_id": 1547,
+   "domain": "restaurant",
+   "entity_id": "19268",
+   "entity_name": "LA MIMOSA"
+  },
+  {
+   "dialogue_id": 1553,
+   "domain": "restaurant",
+   "entity_id": "19275",
+   "entity_name": "PIZZA HUT FEN DITTON"
+  },
+  {
+   "dialogue_id": 1639,
+   "domain": "hotel",
+   "entity_id": "3",
+   "entity_name": "ALLENBELL"
+  },
+  {
+   "dialogue_id": 1790,
+   "domain": "hotel",
+   "entity_id": "23",
+   "entity_name": "KIRKWOOD HOUSE"
+  },
+  {
+   "dialogue_id": 1823,
+   "domain": "restaurant",
+   "entity_id": "19228",
+   "entity_name": "UGLY DUCKLING"
+  },
+  {
+   "dialogue_id": 1836,
+   "domain": "hotel",
+   "entity_id": "16",
+   "entity_name": "EXPRESS BY HOLIDAY INN CAMBRIDGE"
+  },
+  {
+   "dialogue_id": 1840,
+   "domain": "hotel",
+   "entity_id": "28",
+   "entity_name": "THE CAMBRIDGE BELFRY"
+  },
+  {
+   "dialogue_id": 2028,
+   "domain": "hotel",
+   "entity_id": "16",
+   "entity_name": "EXPRESS BY HOLIDAY INN CAMBRIDGE"
+  },
+  {
+   "dialogue_id": 2162,
+   "domain": "restaurant",
+   "entity_id": "12700",
+   "entity_name": "PREZZO"
+  },
+  {
+   "dialogue_id": 2174,
+   "domain": "hotel",
+   "entity_id": "1",
+   "entity_name": "ACORN GUEST HOUSE"
+  },
+  {
+   "dialogue_id": 2265,
+   "domain": "hotel",
+   "entity_id": "18",
+   "entity_name": "GONVILLE HOTEL"
+  },
+  {
+   "dialogue_id": 2321,
+   "domain": "hotel",
+   "entity_id": "1",
+   "entity_name": "ACORN GUEST HOUSE"
+  },
+  {
+   "dialogue_id": 2434,
+   "domain": "restaurant",
+   "entity_id": "19175",
+   "entity_name": "YIPPEE NOODLE BAR"
+  },
+  {
+   "dialogue_id": 2511,
+   "domain": "hotel",
+   "entity_id": "19",
+   "entity_name": "HAMILTON LODGE"
+  },
+  {
+   "dialogue_id": 2523,
+   "domain": "hotel",
+   "entity_id": "1",
+   "entity_name": "ACORN GUEST HOUSE"
+  },
+  {
+   "dialogue_id": 2623,
+   "domain": "hotel",
+   "entity_id": "2",
+   "entity_name": "ALEXANDER BED AND BREAKFAST"
+  },
+  {
+   "dialogue_id": 2725,
+   "domain": "hotel",
+   "entity_id": "18",
+   "entity_name": "GONVILLE HOTEL"
+  },
+  {
+   "dialogue_id": 2758,
+   "domain": "hotel",
+   "entity_id": "10",
+   "entity_name": "AYLESBRAY LODGE GUEST HOUSE"
+  },
+  {
+   "dialogue_id": 2965,
+   "domain": "hotel",
+   "entity_id": "23",
+   "entity_name": "KIRKWOOD HOUSE"
+  },
+  {
+   "dialogue_id": 2966,
+   "domain": "restaurant",
+   "entity_id": "7492",
+   "entity_name": "GRAFFITI"
+  },
+  {
+   "dialogue_id": 3003,
+   "domain": "restaurant",
+   "entity_id": "19212",
+   "entity_name": "CHARLIE CHAN"
+  },
+  {
+   "dialogue_id": 3077,
+   "domain": "restaurant",
+   "entity_id": "31390",
+   "entity_name": "THE COW PIZZA KITCHEN AND BAR"
+  },
+  {
+   "dialogue_id": 3127,
+   "domain": "restaurant",
+   "entity_id": "19234",
+   "entity_name": "CAFFE UNO"
+  },
+  {
+   "dialogue_id": 3325,
+   "domain": "restaurant",
+   "entity_id": "19234",
+   "entity_name": "CAFFE UNO"
+  },
+  {
+   "dialogue_id": 3385,
+   "domain": "hotel",
+   "entity_id": "10",
+   "entity_name": "AYLESBRAY LODGE GUEST HOUSE"
+  },
+  {
+   "dialogue_id": 3418,
+   "domain": "hotel",
+   "entity_id": "22",
+   "entity_name": "HUNTINGDON MARRIOTT HOTEL"
+  },
+  {
+   "dialogue_id": 3436,
+   "domain": "restaurant",
+   "entity_id": "19268",
+   "entity_name": "LA MIMOSA"
+  },
+  {
+   "dialogue_id": 3502,
+   "domain": "hotel",
+   "entity_id": "28",
+   "entity_name": "THE CAMBRIDGE BELFRY"
+  },
+  {
+   "dialogue_id": 3512,
+   "domain": "restaurant",
+   "entity_id": "30650",
+   "entity_name": "THE MISSING SOCK"
+  },
+  {
+   "dialogue_id": 3519,
+   "domain": "restaurant",
+   "entity_id": "19232",
+   "entity_name": "ANATOLIA"
+  },
+  {
+   "dialogue_id": 3577,
+   "domain": "restaurant",
+   "entity_id": "19214",
+   "entity_name": "CURRY GARDEN"
+  },
+  {
+   "dialogue_id": 3638,
+   "domain": "restaurant",
+   "entity_id": "12700",
+   "entity_name": "PREZZO"
+  },
+  {
+   "dialogue_id": 3965,
+   "domain": "restaurant",
+   "entity_id": "19263",
+   "entity_name": "THE NIRALA"
+  },
+  {
+   "dialogue_id": 3999,
+   "domain": "hotel",
+   "entity_id": "20",
+   "entity_name": "HOBSONS HOUSE"
+  },
+  {
+   "dialogue_id": 4039,
+   "domain": "restaurant",
+   "entity_id": "19267",
+   "entity_name": "MEGHNA"
+  },
+  {
+   "dialogue_id": 4401,
+   "domain": "hotel",
+   "entity_id": "19",
+   "entity_name": "HAMILTON LODGE"
+  },
+  {
+   "dialogue_id": 4425,
+   "domain": "restaurant",
+   "entity_id": "19209",
+   "entity_name": "GOURMET BURGER KITCHEN"
+  },
+  {
+   "dialogue_id": 4523,
+   "domain": "restaurant",
+   "entity_id": "19248",
+   "entity_name": "THANH BINH"
+  },
+  {
+   "dialogue_id": 4798,
+   "domain": "hotel",
+   "entity_id": "3",
+   "entity_name": "ALLENBELL"
+  },
+  {
+   "dialogue_id": 4910,
+   "domain": "hotel",
+   "entity_id": "22",
+   "entity_name": "HUNTINGDON MARRIOTT HOTEL"
+  },
+  {
+   "dialogue_id": 4986,
+   "domain": "restaurant",
+   "entity_id": "19212",
+   "entity_name": "CHARLIE CHAN"
+  },
+  {
+   "dialogue_id": 5052,
+   "domain": "hotel",
+   "entity_id": "30",
+   "entity_name": "UNIVERSITY ARMS HOTEL"
+  },
+  {
+   "dialogue_id": 5109,
+   "domain": "hotel",
+   "entity_id": "2",
+   "entity_name": "ALEXANDER BED AND BREAKFAST"
+  },
+  {
+   "dialogue_id": 5187,
+   "domain": "restaurant",
+   "entity_id": "19226",
+   "entity_name": "THE COPPER KETTLE"
+  },
+  {
+   "dialogue_id": 5345,
+   "domain": "restaurant",
+   "entity_id": "19212",
+   "entity_name": "CHARLIE CHAN"
+  }
+ ]
+}

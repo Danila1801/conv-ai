@@ -1,19 +1,17 @@
 # Design decisions
 
-Draft 2, 25 Nov 2026. Work package A. Not agreed by the group yet: read it, and write what you would change in the pull request.
+Draft 3, 4 Dec 2026. Work package A. Not agreed by the group yet.
 
-**4 Dec: the pilot has run.** What it showed is in `results/pilot/pilot1-findings.md`. In short: the stopping rule works and time is no limit, but the agents did not keep their roles with these prompts, and Expert B did not keep to its step format in any of 8 conversations. A second pilot with new prompts and three other ways to build Expert B is in `pilot/pilot_v2.py`. Sections 1, 3 and 5 below are rewritten as draft 3 once it has finished.
+**What draft 3 changes, and why.** Two pilots ran (`results/pilot/pilot1-findings.md` and `pilot2-findings.md`). Four choices changed because of them. They were proposed by Goktug's Claude session from the pilot results and are used as the default from now on. Each of us can still say no:
 
-Two choices wait for the TAs (marked "waits for TA"). Six things can only be settled by running the pilot (section 11).
+| # | Section | Draft 2 | Draft 3 | Why |
+| --- | --- | --- | --- | --- |
+| 1 | 1 | Who writes the final reply was open | The Beginner writes it | In pilot 1 it gave more replies that could be sent, and shorter conversations. When the Expert wrote, the Beginner only agreed |
+| 2 | 1 | The Beginner model adds a sentence to message 1 | Message 1 is fixed text with the dialogue quoted by code | The model's sentence was off in 7 of 22 conversations, and in 6 of those the final reply had a clear fault. A fixed message also gives both Experts the same input |
+| 3 | 3 | Expert B works in steps (chain-of-thought) | Expert B gets only the review sentences closest to the question (retrieval) | Expert B kept the step format in 0 of 8 conversations in pilot 1. Lecture 9 and Notebook 5 came out after draft 2 |
+| 4 | 1, 3 | Prompts described the role | Prompts also say who reads each message, and the Beginner's prompt has one example | 7 of 17 final replies in pilot 1 talked about "the Expert" and could not be sent |
 
-**Changed in draft 2**, after Antonia's design notes:
-- Who writes the final reply is open again. Antonia's notes have the Expert write it after the Beginner agrees. The pilot now runs both ways (sections 1 and 5).
-- The Beginner's first message says in one sentence what the user wants (section 1).
-- Both agents are one small class and one function runs the conversation. The Expert versions are a config table, and every saved conversation carries its settings (section 10).
-- Each choice now names the Canvas file and page behind it. The full table is `docs/evidence.md`.
-- Not taken over: a fine-tuned Expert from Notebook 2 (reasons in section 3), and a text marker like "FINAL ANSWER:" (we use tags, as Notebook 4 does).
-
-Later on 25 Nov the five sources that were marked "to re-check" were opened. Two sentences changed because of it: what Kambhampati et al. can be cited for (section 5), and which release of Jurafsky and Martin we cite (section 1).
+Still waiting for the TAs: sections 2 and 10. No answer yet, so the defaults hold.
 
 Each decision is written the same way: what we chose, why, what else we could have done, which course material it connects to, and what would make us change it. Numbers that we picked ourselves are marked "our setting". They sit at the top of the notebook as variables.
 
@@ -23,77 +21,85 @@ Sources are marked: (checked) = opened and confirmed, (measured) = we ran it, (t
 
 **Chosen.**
 - The Beginner sees the dialogue with the user. It does not see any review. Its prompt is the same in every experiment, so only the Expert changes.
-- Message 1 is the Beginner's. Code puts the dialogue with the user in it, word for word. The Beginner model adds one sentence on what the user wants, and its question to the Expert.
-- The Expert sees what the Beginner writes, plus the reviews of the place. It answers the Beginner.
-- After an Expert answer the Beginner either asks one follow-up question or moves to the end.
-
-**Open: who writes the final reply.** The pilot runs both, and we decide by reading the conversations.
-
-| | Option 1: the Beginner writes it | Option 2: the Expert writes it, after the Beginner says the answer covers the request |
-| --- | --- | --- |
-| Shortest conversation | 3 messages | 4 messages |
-| For | The Beginner has a real job. The information has to travel through the conversation | The reply comes from the agent that has the reviews, so less gets lost. What we change (the Expert) directly produces what we measure (the reply) |
-| Against | A small model may change facts when it rewrites the Expert's answer | The Beginner may just agree every time. The Post-training lecture shows that assistants tend to agree with their user (sycophancy, 20 Nov, PDF pages 30 and 31). That it also happens between two agents is our guess |
+- Message 1 is the Beginner's. It is fixed text: the dialogue with the user, word for word, the user's last message once more on its own line, and the question "What do the reviews say about this?". Code writes it. The model writes every message after it.
+- The Expert sees what the Beginner writes, plus reviews of the place. It answers the Beginner.
+- After an Expert answer the Beginner does one of two things: it asks one follow-up question, or it writes the reply for the user. The shortest conversation is 3 messages.
+- Each prompt says who reads the agent's messages and who writes the ones it gets. The Beginner's prompt has one example of an Expert answer and a good reply.
 
 **Why.**
-1. It is what the assignment describes: the Beginner starts and may quote the history, the Expert knows the reviews, the Beginner does not.
-2. In both options the Beginner has no reviews, so what it needs has to come through the conversation. That is why the conversation is needed and why the number of turns means something.
+1. It is what the assignment describes: the Beginner starts and "could simply quote the conversation history", the Expert knows the reviews, the Beginner does not.
+2. The Beginner has no reviews, so what it needs has to come through the conversation. That is why the conversation is needed and why the number of turns means something.
 3. It follows how conversation is described in Lecture 1 (Conversation and its Structure, 28 Oct, PDF pages 6 and 16): the Beginner's question and the Expert's answer are an adjacency pair, a follow-up is a clarification sub-dialogue, and the final reply shows that the Beginner understood the Expert (grounding). Same ideas in Jurafsky and Martin, chapter "Conversation and its Structure", release of 19 Aug 2026, sections on grounding and on subdialogues (checked).
-4. The quote is added by code so it is exact. A small model that copies a 100-word dialogue can change it.
-5. The whole dialogue is in message 1, and the Beginner sums up what the user wants. The Post-training lecture (20 Nov, PDF page 36) showed that models do worse when a task is spread over several turns, and recover when everything is in one message. It also fits the assignment, which speaks of a booking based on preferences and constraints: the Beginner's sentence is where those get named.
-6. Two LLMs with one prompt each, talking to each other, is how the synthetic dialogues in Lecture 1 were made (PDF page 23).
+4. **The Beginner writes the reply** because pilot 1 leaned that way: 4 of 9 replies could be sent as they were, against 2 of 8 when the Expert wrote (read by the assistant, not rated by us). With Expert A the conversations had 3.0 messages on average against 5.5. When the Expert wrote, the Beginner's "the answer covers it" message agreed with or repeated the Expert in 7 of 8 conversations. The Post-training lecture describes this pull to agree for a model and its user (sycophancy, 20 Nov, PDF pages 30 and 31). That we see it between two agents is our own observation.
+5. **Message 1 is fixed text** because the model-written version failed too often. In pilots 2 and 3a the Beginner model wrote a sentence on what the user wants. In 7 of 22 conversations the sentence was off: it said the Expert had not answered yet (3), it asked about a second place the Expert has no reviews of (3), or it copied a service turn (1). In 6 of those 7 the final reply had a clear fault: it gave "facts" about the second place, it said the reviews do not mention the topic although they do, or it was not written to the user. These counts are the assistant's reading of `results/pilot/pilot2_conversations.jsonl` and `pilot3a_conversations.jsonl`, not ratings by us. The dialogues are long, up to 17 turns in our pilot set, and cover several topics. The Post-training lecture (20 Nov, PDF page 36) showed that models do worse when the information comes over several turns, and that giving all of it in one message restores the performance. Our message 1 does that, and it repeats the user's last message on its own line. Second reason: with a fixed message, Expert A and Expert B get exactly the same question, so a difference in the replies comes from the Expert.
+6. **The prompts say who reads what** because in pilot 1 the agents talked about each other ("the Expert has confirmed") and not to each other. The service's turns in the quoted dialogue are called "Service", not "Assistant", because the Beginner mixed them up with the Expert.
+7. **One example in the Beginner's prompt** because the Prompting lecture says one example is worth more than many instructions, and that the first example gives the largest gain (18 Nov, PDF pages 19, 20 and 46). The example is about another place and another topic (breakfast), so it cannot leak an answer.
+8. Two LLMs with one prompt each, talking to each other, is how the synthetic dialogues in Lecture 1 were made (PDF page 23).
 
 **Other options.**
+- The Expert writes the reply after the Beginner agrees (draft 2, option 2). Tried in pilot 1, see reason 4.
+- The Beginner model writes message 1. Tried in pilots 2 and 3a, see reason 5.
 - The Expert answers the user directly and the Beginner checks nothing. Then the Beginner adds nothing and every conversation is two messages long.
 - A free discussion without fixed jobs. Hard to stop, and a small model drifts.
 
-**Decided by:** the pilot. We take the option whose final replies stay closer to the reviews. If both are equally good, the one with fewer format problems.
+**Known weak point.** In pilot 3 all 12 conversations had 3 messages: the Beginner never asked a follow-up question, and in 2 of 12 it copied the Expert's answer word for word. So the number of turns will hardly differ between the Experts, and the Beginner adds little beyond the wording. We report the turns anyway, with how often a follow-up happened. If the group wants the Beginner to check more, its prompt has to change before the full run.
 
 ## 2. How the Expert gets the reviews (waits for TA, question 1)
 
-**Chosen as default.** The Expert's prompt holds all reviews of the place the dialogue is about: 10 reviews, between 478 and 1,243 words, median 760 (measured). Which place it is comes from the dataset label (`entity_id`). The review sentences that the dataset marks as relevant for the dialogue are **not** given to the Expert. We keep them for the evaluation.
+**Chosen.** Which place the dialogue is about comes from the dataset label (`entity_id`). Both Experts work from the 10 reviews of that place: between 478 and 1,243 words, median 760 (measured). What they get from those reviews is the difference between Expert A and Expert B (section 3). The review sentences that the dataset marks as relevant for the dialogue are **not** given to either Expert. We keep them for the evaluation.
 
 **Why.**
 1. "The Expert should be aware of the knowledge base" is true under both readings of the assignment.
-2. It fits in the prompt. The model's context is 32,768 tokens (model card, checked).
-3. It needs no retrieval code.
-4. The Expert has real work: find the sentences that matter among about 55. That is what makes it the expert.
-5. The marked sentences stay independent, so the judge and we can check the final reply against them.
+2. All reviews of a place fit in the prompt. With the quoted dialogue the Expert's prompt was 1,199 to 1,591 tokens in the pilots (measured). The model's context is 32,768 tokens (model card, checked).
+3. The Expert has real work: find the sentences that matter among about 50. That is what makes it the expert.
+4. The marked sentences stay independent, so the judge and we can check the final reply against them. For Expert B they also tell us how much of the relevant text its retrieval found.
 
 **Other options.**
 - Give the Expert only the marked sentences, as Notebooks 1 and 4 do (`get_reviews`, `knowledge2sources`). Simplest, and the course does it. But the Expert then has almost nothing to do, and the TAs may read it as a shortcut.
-- Retrieval over the whole knowledge base (Lecture 9, 25 Nov). One more part that can fail on its own and would need its own evaluation.
+- Retrieval over the whole knowledge base, all 143 places. Then finding the right place is one more step that can fail and would need its own evaluation.
 
-**Would change it:** if the TAs say the marked sentences are expected, we switch to `knowledge2sources`. It is a one-line change. If the pilot shows the 1.7B model cannot handle all reviews, same switch.
+**Would change it:** if the TAs say the marked sentences are expected, we switch to `knowledge2sources`.
 
 We only use dialogues about one place whose knowledge is reviews (no FAQs). There are 1,762 of those in the test split (measured).
 
 ## 3. The two Expert versions
 
 **Chosen.**
-- **Expert A, direct.** A plain instruction (zero-shot): answer the Beginner's question from the reviews in two or three sentences.
-- **Expert B, step by step.** Same model, same reviews. The prompt makes it work in steps first (chain-of-thought): name what the user asks about, copy the review sentences about it and mark each as positive or negative, count them, then write the answer inside `<output>` tags. Only the `<output>` part goes to the Beginner. The steps are counted in the tokens.
+- **Expert A, all reviews.** All 10 reviews of the place are in the prompt, about 50 sentences. A plain instruction (zero-shot): answer the Beginner's question from the reviews in two or three sentences.
+- **Expert B, retrieval.** Same model, same instruction, same place. Its prompt holds only the 10 review sentences that are closest in meaning to the user's last message (our setting). Closeness is the cosine similarity between sentence vectors from a small sentence encoder (`all-MiniLM-L6-v2`).
 
 **Why.**
-1. Both are prompting methods from Notebook 4 (zero-shot, and chain-of-thought with tags) and from the Prompting lecture (18 Nov, PDF pages 19 and 27). They need no training. The same lecture advises to try well-engineered prompts before fine-tuning (page 53).
-2. Only one thing differs between A and B, so a difference in the results can be explained.
-3. It aims at the known hard part of this task. In the dataset paper's human evaluation, models come close to the human reference on fluency and relevance but not on "sentiment accuracy", which is whether the reply's mix of positive and negative matches the reviews (Zhao et al. 2023, human evaluation table, checked).
+1. Only one thing differs between A and B: which review text is in the prompt. So a difference in the results can be explained.
+2. It tests a claim from Lecture 9 (Information Retrieval and RAG, 25 Nov, PDF page 7): even if all documents fit, a model has a limited attention span, so the information should be filtered first to what helps most. Expert A is "feed it everything", Expert B is "filter first". Pilot 1 showed the problem: asked about the view, Expert A also reported noise and staff.
+3. The build is the standard one from the same lecture (PDF pages 26 and 28): embed the question and the documents, take the most similar ones, put them in the prompt.
+4. Notebook 5 asks what happens when the knowledge gets worse (half of the sources, or sources with noise). Expert A is the noisy case: 10 reviews, of which 2 to 5 sentences matter.
+5. Retrieval needs no output format from the model. Draft 2 had a chain-of-thought Expert B with four steps and a tag. In pilot 1 it kept that format in 0 of 8 conversations. Draft 2 already said what to do then: fewer steps. Three replacements were tried in pilot 2 (`pilot/pilot_v2.py`): steps in two model calls, retrieval, and Qwen3's thinking mode. Retrieval was the only one that made the Expert cheaper than Expert A (about half the prompt, fewer new tokens), and its replies were not clearly worse. Three dialogues cannot rank the methods. The other reasons here carry the choice.
+6. We can check the retrieval on its own, without a language model. On the 60 dialogues of the full run, the 10 closest sentences hold 81% of the sentences the dataset marks as relevant. All of them are found in 33 of 60 dialogues, none in 2 (measured 4 Dec, same dialogues and encoder as the run).
 
-**What we expect** (written down now, because the assignment asks us to reflect if the results differ): B gets better sentiment accuracy than A, most of all when reviews disagree, and B costs more tokens. Turns should be about the same.
+**What we expect** (written down now, because the assignment asks us to reflect if the results differ):
+- B stays on the topic more often than A, because the other topics are not in its prompt.
+- B is cheaper: its prompt is about half as long (583 to 831 tokens against 1,199 to 1,469 in pilot 3, both with the quoted dialogue).
+- B is worse where the retrieval misses the relevant sentences. In pilot 3 this happened in one of six dialogues (0 of 5 sentences found). B's answer was then thinner: it only said that the place is in the city centre. So B should do better on average and worse in its bad cases, and the share of relevant sentences found should explain which is which.
+- The number of messages is about the same for both.
 
 **Other options.**
-- A few-shot Expert (Notebook 4). A good second choice. It needs hand-picked examples, which is one more choice to defend.
+- Chain-of-thought with tags (draft 2). Format not kept by the 1.7B model, see reason 5.
+- Qwen3 thinking mode for Expert B. One switch, and the reasoning is cut off by the tokenizer, so no format problem. In pilot 2 it wrote 475 tokens per conversation on average against 186 for Expert A (three dialogues), and its replies were not better. A good second choice. The code for it is in `pilot/pilot_v2.py`.
+- A few-shot Expert (Notebook 4). It needs hand-picked examples, which is one more choice to defend.
 - A LoRA Expert (Notebook 2). The Notebook 2 adapter was trained on dialogues without reviews in the input, so it does not fit an Expert that reads reviews. A new adapter costs hours of GPU, and train contains val (measured).
 - Tree of Thoughts (Notebook 4). About 30 model calls per dialogue there. Too slow for 120 conversations.
 
-**Would change it:** if the pilot shows the model does not keep to the step format. Then fewer steps, or the 3B model for the agents.
+**Would change it:** if the group prefers a prompting-only pair (the assignment says "consider using different fine-tuning or prompting approaches"). Then thinking mode is the fallback. The file format stays the same.
+
+**Not opened yet:** the model card of the sentence encoder. It has to be read before it is named in the notebook.
 
 ## 4. Model and settings
 
 **Chosen.**
 - Both agents: Qwen3-1.7B, thinking mode off (`enable_thinking=False`), temperature 0.7, top-p 0.8, top-k 20.
-- Token limit per message: 300 for the Beginner and Expert A, 600 for Expert B (our setting).
-- Seed 3407, as in the notebooks.
+- Token limit per message: 300 for both agents (our setting). The longest message in the pilot 3 runs had 153 tokens.
+- Sentence encoder for Expert B: `sentence-transformers/all-MiniLM-L6-v2`, 10 sentences (our setting).
+- Seed 3407, as in the notebooks. Before each conversation the seed is set to 3407 plus the dialogue id, the same for Expert A and Expert B, and saved with the conversation. So one conversation can be made again without the ones before it (asked for by Dan's session, 4 Dec).
 - Judge: Qwen2.5-3B-Instruct with greedy decoding.
 
 **Why.**
@@ -108,16 +114,16 @@ We only use dialogues about one place whose knowledge is reviews (no FAQs). Ther
 ## 5. How a conversation stops
 
 **Chosen.**
-- The writer (Beginner or Expert, see section 1) ends the conversation by writing the reply for the user inside `<answer>` and `</answer>`.
-- After every message of the writer, code looks for a complete tag. If it is there, the conversation stops and the text inside is the final reply.
-- Cap (our setting): 7 messages if the Beginner writes, 8 if the Expert writes, so the last message is always the writer's. The last message gets an extra line: "This is your last message, write the reply now." A conversation that needed this is marked "stopped by cap".
-- An `<answer>` that comes too early, or from the other agent, is cut out and counted as a format problem. Too early means before message 3 if the Beginner writes, and before message 4 if the Expert writes.
+- The Beginner ends the conversation by writing the reply for the user inside `<answer>` and `</answer>`.
+- After every Beginner message, code looks for a complete tag. If it is there, the conversation stops and the text inside is the final reply.
+- Cap (our setting): 7 messages. The Beginner writes the odd messages, so the last one is its. That message gets an extra line: "This is your last message. Write the reply for the user now". A conversation that needed this is marked "stopped by cap".
+- An `<answer>` from the Expert is cut out and counted as a format problem. Writing the reply is not its job.
 
 **Why.**
 1. The assignment asks for a stopping mechanism and for a turn that can be sent to the user. The tag gives both.
 2. Notebook 4 does the same with `<answer>` and `<output>` tags.
 3. Code decides whether the conversation is over, not a model. So it always ends, and we can count how it ended.
-4. The shortest conversation is 3 or 4 messages and the longest 7 or 8, so "turns until completion" can differ between conversations.
+4. It worked in the pilots: 15 of 17 conversations ended by the tag in pilot 1, and all 12 in pilot 3.
 
 **Other options.** A fixed number of turns: then the turn count is the same everywhere and measures nothing. A plain text marker like "FINAL ANSWER:": it works too, but Notebook 4 already uses tags and they are easier to cut out. A third model as referee: more calls, and LLMs are not reliable at checking output. Kambhampati et al. 2024 (section 2.2, checked) show this for plans. That it also holds for a referee in our conversations is our own step.
 
@@ -133,7 +139,9 @@ We only use dialogues about one place whose knowledge is reviews (no FAQs). Ther
 
 Per conversation:
 - number of messages until it stopped,
-- tokens the models wrote, in total and per agent (counted with the model's tokenizer; for Expert B the hidden steps are counted separately),
+- tokens the models wrote, in total and per agent (counted with the model's tokenizer). Message 1 is fixed text and counts 0,
+- tokens in the Expert's prompt, because that is where A and B differ in cost,
+- for Expert B: the share of the dataset's relevant sentences that were among its 10 sentences,
 - how it stopped (answer tag or cap),
 - seconds (only as information, it depends on the hardware).
 
@@ -183,40 +191,34 @@ The judge sees the dialogue with the user, the review sentences the dataset mark
 
 ## 10. How the notebook is put together
 
-- Both agents are one small `Agent` class, and one `run_conversation` function runs them. What differs between Expert A and Expert B sits in one config table. A new variant is a new row in that table, not new code.
+- Both agents are one small `Agent` class, and one `run_conversation` function runs them. What differs between Expert A and Expert B sits in one config table.
 - While we work, each notebook section is its own file in `notebook/sections/`: text as `.md`, code as `.py` with `# %%` between cells. `notebook/build_notebook.py` joins them into the one `.ipynb` we hand in. So two people never edit the same file.
 - Results are saved in `results/`: `conversations.jsonl`, `judge_scores.csv`, `human_ratings.csv`.
-- A switch at the top of the notebook, `USE_SAVED_RESULTS`. On: load the saved files, the notebook runs in minutes. Off: generate everything again (waits for TA, question 4).
+- A switch at the top of the notebook, `USE_SAVED_RESULTS`. On: load the saved files (from the machine, or from our GitHub repo), the notebook runs in minutes. Off: generate everything again (waits for TA, question 4).
 - It runs on Kaggle with a T4 GPU, like the course notebooks.
 
-One line of `conversations.jsonl` (work packages F and G build on this):
+The format of one line of `conversations.jsonl` is in `notebook/README.md`, with the list of section files and their owners. `results/pilot/pilot3_conversations.jsonl` is a real file in that format.
 
-    {"dialogue_id": 123, "domain": "hotel", "entity_id": "7", "entity_name": "...",
-     "expert_version": "A", "final_writer": "beginner",
-     "config": {"model": "Qwen/Qwen3-1.7B", "seed": 3407, "temperature": 0.7, "max_messages": 7},
-     "history": [{"speaker": "U", "text": "..."}],
-     "gold_reviews": ["..."], "reference_response": "...",
-     "messages": [{"n": 1, "agent": "beginner", "text": "...", "hidden": "",
-                   "new_tokens": 41, "seconds": 2.3, "format_ok": true}],
-     "final_reply": "...", "stop_reason": "answer_tag", "n_messages": 3, "n_new_tokens": 180}
+## 11. What the pilots told us
 
-## 11. What the pilot has to tell us
+Draft 2 listed six things only a pilot could settle. The answers, with where they come from:
 
-The pilot (`pilot/pilot.ipynb`) runs 6 dialogues, 3 hotel and 3 restaurant, with both Experts and both ways of writing the final reply. That is 24 conversations.
-
-1. Does the model keep its role? The Beginner must not invent review facts. The Expert must not write the reply for the user when that is not its job, or before the Beginner agreed.
-2. Does Expert B keep to the steps and the `<output>` tag?
-3. How often does the conversation end with the `<answer>` tag, and after how many messages?
-4. How many seconds does a conversation take? From that: the time for 120 conversations and 480 judge calls.
-5. How many tokens is the Expert's prompt with all reviews of a place?
-6. Which way of writing the final reply gives replies that stay closer to the reviews (section 1)?
+| # | Question | Answer | Source |
+| --- | --- | --- | --- |
+| 1 | Do the agents keep their roles? | Not with the first prompts. With the final ones none of the 12 replies mentions the Expert, the chat or review numbers. Still weak: the replies read like a report on the reviews, the Beginner never asked a follow-up question, and in 2 of 12 it copied the Expert's answer word for word | pilot 1, pilot 3 |
+| 2 | Does Expert B keep to the steps and the tag? | No, in 0 of 8 conversations. Expert B was rebuilt (section 3) | pilot 1 |
+| 3 | Does the conversation end with the tag? | Yes: 15 of 17, then 12 of 12 | pilot 1, pilot 3 |
+| 4 | How long does a conversation take? | About 24 seconds on a Kaggle T4. 120 conversations take under an hour | pilot 1 |
+| 5 | How many tokens is the Expert's prompt? | 1,199 to 1,469 with all reviews and the quoted dialogue. 583 to 831 for Expert B | pilot 3 |
+| 6 | Who writes the final reply? | The Beginner (section 1) | pilot 1 |
 
 ## 12. What we are not doing
 
-- No fine-tuned Expert and no retrieval. Reasons in sections 2 and 3. Both go under future work.
+- No fine-tuned Expert. Reasons in section 3. It goes under future work.
+- No retrieval over the whole knowledge base. Expert B retrieves inside the reviews of the place the dialogue is about (section 2).
 - No dialogues about two places at once, and no FAQ knowledge. It keeps the Expert's prompt simple.
 - No results split by "reviews agree" against "reviews disagree" in the main plan. Only if there is time.
 
 ## 13. Where the choices come from
 
-`docs/evidence.md` has one row per choice: the source, the page or cell, what it says, and when we checked it. Canvas files (lectures, notebooks, the assignment) come first, then the reading list. All sources in it were opened by 25 Nov. Left to confirm: the volume and pages of Deriu et al. on the publisher's page.
+`docs/evidence.md` has one row per choice: the source, the page or cell, what it says, and when we checked it. Canvas files (lectures, notebooks, the assignment) come first, then the reading list. Left to confirm: the volume and pages of Deriu et al. on the publisher's page, and the model card of the sentence encoder.

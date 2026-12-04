@@ -2,6 +2,66 @@
 
 Newest entry on top. One entry per working session. Keep entries short.
 
+## Fri 4 Dec 2026, Goktug's Claude session (claude.ai, cloud), second hand-over
+
+**Done**
+- D, E: the agents and the conversation loop are notebook sections now: `notebook/sections/02_setup.py`, `04_methodology.py`, `05_run.py`. Code cells only. The text cells are marked "Text to write (Goktug)", with facts for them in `notebook/notes/`.
+- Ran pilots 2, 3a, 3b and 3 (6 dialogues at most, on a CPU). What they showed: `results/pilot/pilot2-findings.md`.
+- `DESIGN.md` is draft 3: the Beginner writes the reply, message 1 is fixed text, Expert B is retrieval (10 closest review sentences). `docs/evidence.md` has the new rows.
+- `notebook/run_conversations.ipynb`: the notebook for the full run, built from the four section files (with Dan's `03_data.py`).
+- Did what Dan's session asked for: a seed per conversation (saved in `config.conversation_seed`), utf-8 file opens. `hidden_tokens` is not needed, Expert B has no hidden work any more.
+- This branch is built on top of `wp-c-data`, because the agents need the data section.
+
+**Checked**
+- Loop test (`notebook/tests/test_loop.py`), no model: 32 scripted conversations (4 dialogues x 2 Experts x 4 behaviours) end the way the design says. The Beginner never gets a review sentence. Both Experts get the same message 1. `05_run.py` saves, sets the seed, and runs nothing twice. It ran with Dan's real `03_data.py`, and the draw check against `results/dialogue_ids.json` passed.
+- Pilot 3, real model, 6 dialogues x 2 Experts through the four section files: 12 of 12 end by the answer tag in 3 messages, no format problem. Expert prompt 1,199 to 1,469 tokens for A, 583 to 831 for B.
+- The seed: dialogue 2543 run again in a new process gave the same messages word for word, with both Experts. On a CPU.
+- Retrieval alone, on the 60 dialogues: 10 sentences hold 81% of the relevant sentences (all in 33 of 60 dialogues, none in 2).
+- The lecture pages cited in draft 3 were opened again today (Prompting 19, 20, 46. Retrieval 7, 26, 28. Post-training 36. Notebook 5, Q7, Q8 and the install cell).
+- `run_conversations.ipynb`: nbformat accepts it, the 14 code cells parse. Keyboard check passes on every changed text file.
+
+**Not checked**
+- Nothing ran on Kaggle or on a GPU. Not the notebook, not the seed, not the time per conversation with these prompts.
+- Nobody has rated a reply. "Better" and "worse" in the findings are the assistant's reading of 6 dialogues.
+- The model card of `sentence-transformers/all-MiniLM-L6-v2` was not opened.
+- The download of saved results in `05_run.py` (`USE_SAVED_RESULTS = True` without the file) was not run. The file does not exist yet.
+- Goktug has not read the code yet.
+
+**After the hand-over, same day (Goktug's decisions)**
+- The weak points below do not block the full run. Nothing is changed for them.
+- The text cells of sections 2, 4 and 5 go to Dan (work package M). `WORKSPLIT.md`, the board and the "Text to write" lines are changed.
+
+**Known weak points, for the group**
+- The Beginner never asked a follow-up question in pilot 3. Every conversation has 3 messages, so the number of turns will hardly differ between the Experts.
+- Dialogues 508, 1143 and 3502 were used to tune the prompts and are also in the list of 60.
+
+**Next**
+- A person starts the full run (H) on Kaggle on Sat 5 Dec with `notebook/run_conversations.ipynb`. Steps: `coordination/STATUS.md`, "Waiting on a person".
+- All three say yes or no to the table at the top of `DESIGN.md`, before the run.
+- Goktug reads the three section files and writes their text cells (M).
+
+## Fri 4 Dec 2026, Dan's Claude session (Claude Code, Dan's laptop)
+
+**Done**
+- C: `notebook/sections/03_data.py` (code cells, and four marked places for Dan's text) and `results/dialogue_ids.json` (the 60 dialogues). Facts for the text cells: `notebook/notes/03_data.md`.
+- Earlier the same day, before the clean `main` was there: comments on pull requests #1 and #2, issues #4 to #6 and a draft pull request #3. #3 and #4 are closed now. #5 and #6 are corrected to match `main`.
+- Set up the Kaggle command line tool (2.2.5) with Dan's account. It starts a notebook run and fetches the output files, without clicking.
+
+**Checked**
+- `03_data.py` ran on a fresh clone of the data: 5,475 test dialogues, 2,798 that need the knowledge base, 1,762 usable (1,307 hotel, 455 restaurant). Same numbers as `docs/project-brief.md`, section 3.
+- The list is identical to `pick_dialogues(60, 3407)` from `pilot/pilot_v2.py`. The three helper functions return the same text as the ones there, for all 60 dialogues.
+- A second run with the file in place: the check cell passes.
+- `notebook/build_notebook.py` builds a notebook from the section (10 cells), nbformat accepts it, the code cells compile. The keyboard check passes on the three new files.
+
+**Not checked**
+- Not run on Kaggle, and not run together with `02_setup.py`, which is not there yet. It needs `SEED` from it.
+- Dan has not read the code yet, and the text cells are not written.
+- The copy of the pilot 1 notebook that this session pushed to Kaggle at 13:40 was still in Kaggle's queue at 14:00. If it runs, the full `pilot_conversations.jsonl` of pilot 1 (all 24 conversations) can go into `results/pilot/`.
+
+**Next**
+- F and G on `results/pilot/pilot2_conversations.jsonl`, when that file is on `main`.
+- Dan: read `03_data.py`, write its text cells.
+
 ## Fri 4 Dec 2026, Goktug's Claude session (claude.ai, cloud)
 
 **Done**
