@@ -2,6 +2,29 @@
 
 Newest entry on top. One entry per working session. Keep entries short.
 
+## Fri 4 Dec 2026, Dan's Claude session, fourth hand-over (G)
+
+**Done**
+- G: `notebook/sections/07_judge.py`. The judge is Qwen2.5-3B with greedy decoding. It answers the four questions of `DESIGN.md`, section 8, one per call: three with a score from 1 to 5, one with yes or no. The answer is JSON inside `<JSON>` tags, as in Notebook 3. If it cannot be read, a second try shows the judge its answer and asks again. Every answer is added to `results/judge_scores.csv` right away, and a saved answer is not asked again.
+- `notebook/run_judge.ipynb`: runs only the judge on saved conversations (built from `02_setup.py`, `03_data.py`, `tests/judge_run_load.py`, `07_judge.py`, `tests/judge_known_answers.py`). Not part of the hand-in.
+- `tests/judge_known_answers.py`: for 6 dialogues the judge gets the reference answer, a reply about something else and a reply with no information. It shows whether the judge tells good from bad.
+- `notebook/tests/test_judge.py` and notes for Dan's text: `notebook/notes/07_judge.md`.
+- The branch is built on top of `wp-f-metrics`. Merge order: `wp-c-data`, `wp-f-metrics`, `wp-g-judge`.
+
+**Checked**
+- `test_judge.py`, no model, canned answers, on the pilot 3 file: the judge gets the dialogue, the relevant review sentences and the reply, and not which Expert it was. 18 kinds of answers are read as expected (with and without tags, text around the tags, score as text, out of range, broken JSON, no JSON). The second try works. 48 answers are saved (12 conversations x 4 questions), a second run asks nothing, a stopped run goes on, saved results are loaded without a call.
+- `run_judge.ipynb`: 25 cells, nbformat accepts it, its 14 code cells parse.
+- Keyboard check passes on every new file.
+
+**Not checked**
+- The judge model has not answered one question yet. The first run with the real model (the pilot 3 file, 48 answers, plus 72 for the known replies) was pushed to Kaggle through the API at 15:15 and is in the queue. So the wording of the prompt is untested: we do not know yet how often the answer can be read, or whether the scores make sense.
+- The full run.
+- Dan has not read the code yet.
+
+**Next**
+- Read the answers of the first real run, change the prompt if needed, and write the result into `notebook/notes/07_judge.md`.
+- Code for `08_human_eval.py`: the choice of the 30 conversations from the judge's scores, the rating sheet without the Expert names, and the agreement numbers.
+
 ## Fri 4 Dec 2026, Dan's Claude session, third hand-over (F)
 
 **Done**
