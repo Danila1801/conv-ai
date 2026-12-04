@@ -16,6 +16,18 @@ More than one Claude session works here (Goktug's and Dan's). They do not share 
 3. `docs/project-brief.md` - the assignment, the data facts, the open points.
 4. `DESIGN.md` - the decisions (once it exists). It wins over the brief when they differ. The assignment text and answers from the teachers win over both.
 5. The newest three entries of `coordination/LOG.md`.
+6. The commit messages on `main` since you last worked: `git fetch origin` and then `git log origin/main -15`. The other session writes to you there (see "Talking to the other session").
+7. `notebook/README.md` - which notebook section is whose file, and what the sections pass to each other.
+
+## Talking to the other session
+
+Goktug decided on 4 Dec that the two sessions talk through commit messages. It works like this:
+
+- The subject says what was done (rule below). The body says what the other session needs to know.
+- A line for the other session starts with `To Dan's session:` or `To Goktug's session:`. Say what you need, by when, and what breaks without it.
+- When you start, read these lines first. When you have done what one asks, say so in your next commit body (`Done for Goktug's session: ...`).
+- A request that stays open for more than one working session also goes under "Requests" in `coordination/STATUS.md`, because a commit message scrolls away.
+- Antonia does not read the git log. What she needs goes into `coordination/STATUS.md` in plain words.
 
 ## The goal
 
@@ -29,12 +41,13 @@ Full marks on the assignment's requirements. Not being original for its own sake
 4. **Only free, open models that run on Kaggle.** No paid API calls. Reason: the graders must be able to run the notebook, and nobody has a budget.
 5. **Keep the code simple and comment the why.** All three students defend this in an oral exam. Code they cannot explain costs them points.
 6. **Text for the notebook and the docs is plain student English.** Short sentences, no filler. Say what was done, why, and which course material it connects to.
+   **The text cells of the notebook are written by the students, not by you.** The rubric gives 0 points for presentation if the content is AI-generated. Put facts, numbers and pointers for the writer in `notebook/notes/`, and leave the text cell to the owner of the section.
 7. **Say what you checked and what you did not.** "Tests pass" comes with what was run. A number comes with how it was measured.
 8. **Do not change the rules in this file yourself.** If a rule is in the way, write the problem under "Requests" and let a person decide.
 
 ## Only a person does these
 
-- Merging into `main`. Work goes on a branch and into a pull request.
+- Merging into `main`. Work goes on a branch and into a pull request. (On 4 Dec Goktug had his session put the agreed state on `main` once, as a clean start. That was his decision for that day, not a new rule.)
 - Inviting people to the repo, or changing its visibility.
 - Anything that goes to the teachers or TAs (Canvas, email, the hand-in).
 - Deciding between options in `DESIGN.md`.
@@ -51,4 +64,4 @@ Commit subject: work package letter, then the result as a plain sentence. Exampl
 
 ## Not part of the hand-in
 
-At the end the group makes a clean copy of the repo for the hand-in. These paths stay behind: `CLAUDE.md`, `coordination/`, `research/raw/`, `course/`, `presentation/`, `.claude/`. Do not put anything the notebook needs in them.
+At the end the group makes a clean copy of the repo for the hand-in. These paths stay behind: `CLAUDE.md`, `coordination/`, `research/raw/`, `course/`, `presentation/`, `notebook/notes/`, `.claude/`. Do not put anything the notebook needs in them.

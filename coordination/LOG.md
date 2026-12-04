@@ -2,6 +2,34 @@
 
 Newest entry on top. One entry per working session. Keep entries short.
 
+## Fri 4 Dec 2026, Goktug's Claude session (claude.ai, cloud)
+
+**Done**
+- Read the output of the first pilot (a PDF print of the Kaggle run) against the six questions of `DESIGN.md`, section 11. Result: `results/pilot/pilot1-findings.md`. The text of the print is `results/pilot/pilot1_output.txt`.
+- Wrote `pilot/pilot_v2.py`: new prompts (each agent is told who reads its messages, the user's last message is singled out, the reply has to speak to the user), and three ways to build Expert B (steps in two calls, retrieval, thinking mode).
+- Put everything on `main` as a clean start, because Goktug asked for it. `main` was still the presentation repo of 12 Nov. It now holds what was on `final-project-setup` and `wp-a-design`, plus this session's work.
+- Rewrote `README.md`, `WORKSPLIT.md` (new dates, who starts with what) and `coordination/STATUS.md`. New: `notebook/README.md` with one file per notebook section, its owner, and the file format the sections pass on.
+- `notebook/build_notebook.py` now also takes `.md` files and a whole folder.
+- Added from Goktug's upload: the Retrieval slides (25 Nov), the KG and verifier slides (2 Dec), the guest lecture (27 Nov), Notebook 5. The rubric from Canvas is in `docs/project-brief.md`.
+- `CLAUDE.md`: how the two sessions talk through commit messages, and that the notebook text is written by the students. Both on Goktug's word (the first) and the rubric (the second).
+
+**Checked**
+- The numbers in the pilot 1 findings were counted by a script from the printed text (17 conversations).
+- `pilot/pilot_v2.py` runs with the real Qwen3-1.7B on a CPU in this session (float32, about one minute per conversation with Expert A).
+- The builder: a folder with one `.md` and one `.py` file gives the right cells, and `pilot/pilot.ipynb` rebuilt from `pilot/pilot.py` is identical to the file in the repo.
+- All changed text files pass `presentation/tools/keyboard_check.py`. `pilot1_output.txt` does not: it is model output and holds six arrows the model wrote.
+
+**Not checked**
+- The counts of "replies that could be sent" in the pilot 1 findings are the assistant's reading. No person has read the replies yet.
+- Nothing of pilot 2 has run on Kaggle. A CPU run samples differently from a GPU run, so the texts will not be the same there.
+- `pilot/test_loop.py` tests the loop of pilot 1, not of pilot 2.
+- The Notebook 5 in the upload is named 2025-26. We do not know if this year's version differs.
+
+**Next**
+- Finish pilot 2 and write down what it shows. Rewrite `DESIGN.md`, sections 1, 3 and 5, as draft 3.
+- D, E: the agents and the loop as `notebook/sections/02_setup.py`, `04_methodology.py` and `05_run.py`, with a loop test.
+- H: the full run on Kaggle on Sat 5 Dec.
+
 ## Wed 25 Nov 2026 (session 4), Goktug's Claude session (claude.ai, cloud)
 
 **Done**

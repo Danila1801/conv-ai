@@ -1,6 +1,8 @@
 # Questions for the TAs
 
-Office hours: Fri 27 Nov and Fri 4 Dec, 13:00 to 14:00, NU-2B17. Canvas Discussions also works (answers within 24 hours for questions posted Monday to Wednesday).
+Changed 4 Dec: the regular office hours were cancelled (Canvas front page: nobody came to the first two). They can be asked for on request. So these questions go to Canvas Discussions. Questions posted Monday to Wednesday are answered within 24 hours, so Monday 7 Dec is the last useful day.
+
+None of the questions has an answer yet. Until one comes, the default under each question is what we do.
 
 Write the answer and the date under each question. If we get no answer, we go with the default.
 
@@ -25,7 +27,7 @@ Write the answer and the date under each question. If we get no answer, we go wi
    - Answer:
 
 6. **Rubric.** Is there a rubric that shows how the points are divided over the parts of the notebook?
-   - Answer:
+   - Answer (4 Dec, no need to ask): yes, it is on the Canvas assignment page. Introduction 2, methodology 4, experimental setup 3, results and discussion 4, presentation quality 2. It is copied into `docs/project-brief.md`, section 2.
 
 7. **Fine-tuning.** If one Expert version is fine-tuned, may we reuse the adapter from Notebook 2, or must we train a new one?
    - Only ask this if we decide on a fine-tuned Expert.

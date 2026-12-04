@@ -1,6 +1,6 @@
 # Project brief
 
-Last changed 25 Nov 2026. This is the assignment in our own words, what we know about the data, and what is still open.
+Last changed 4 Dec 2026. This is the assignment in our own words, what we know about the data, and what is still open.
 
 If this file and the assignment text on Canvas disagree, Canvas wins. Answers from the teachers or TAs win over everything.
 
@@ -42,7 +42,24 @@ The plan column is a draft. The final choices go into `DESIGN.md`.
 
 Not required, only if there is time: show the results separately for dialogues where the reviews agree and where they disagree. Notebooks 1 and 2 ask about this by hand, and the dataset paper says it is the hard part of the task.
 
-We did not find a rubric with points per part in the course files. It is one of the TA questions.
+### The rubric (from the Canvas assignment page, added 4 Dec)
+
+The notebook is 15 points.
+
+| Part | Points | Full points when |
+| --- | --- | --- |
+| Introduction | 2 | Clear on what the notebook is meant to do. Compact, yet complete |
+| Methodology | 4 | The agent designs are clearly motivated and implemented correctly and efficiently |
+| Experimental setup | 3 | Clear motivation, design and implementation of the setup (data, metrics, scenarios) |
+| Results and discussion | 4 | The path to results is clear and logical, visualizations are adequate, findings are clearly summarized |
+| Presentation quality | 2 | Code and text are clearly written, and authored by the students |
+
+Two things to keep in mind:
+
+- Presentation quality gets 0 points for "unclear presentation or AI-generated content". So the text of the notebook is written by us, in our own words, and each of us can explain the code in our part. What the assistant did goes into the statement of AI use (`coordination/AI-USAGE.md`).
+- Methodology and results together are 8 of 15 points. The agents have to work and the results have to be discussed, also where they differ from what we expected.
+
+The assignment page also asks for one more section than our first reading had: a **statement of use of generative AI** (one paragraph), after the division of labour.
 
 ## 3. What we measured in the data
 
