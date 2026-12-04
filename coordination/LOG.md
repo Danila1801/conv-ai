@@ -2,6 +2,26 @@
 
 Newest entry on top. One entry per working session. Keep entries short.
 
+## Fri 4 Dec 2026, Dan's Claude session, third hand-over (the project map)
+
+**Done**
+- `coordination/MAP.md`: the project as pictures, for the three of us. Dan asked for it, for Goktug and Antonia. It has five parts: what we build, one conversation message by message, the plan day by day (who, by when, what waits for what), the notebook (which file is whose, where the points of the rubric are), and how the files hang together.
+- It is drawn from `WORKSPLIT.md`, `DESIGN.md`, `notebook/README.md`, `docs/project-brief.md` and `coordination/STATUS.md` as they were on 4 Dec, 15:30. It decides nothing and changes no plan, no code and no rule.
+- One row in `README.md` ("Start here") and one in `coordination/README.md` point to it.
+
+**Checked**
+- Every number, owner and date in the pictures against its source file. The settings (60 dialogues, cap of 7 messages, 10 sentences, the two models) also against `02_setup.py` and `03_data.py`.
+- The five diagrams on GitHub itself, on the branch: screenshots of the page in light and in dark mode at a laptop width. All five are drawn and readable, and the zoom buttons cover no box.
+- Keyboard check passes on the changed text files.
+
+**Not checked**
+- The page on a phone.
+- None of the three has read the map yet.
+
+**Next**
+- A person merges this pull request. It sits on top of the second pull request of `wp-c-data`, so that one goes first.
+- The map has one dated part ("Where we are"). The hand-over rule does not update it, the board in `STATUS.md` stays the live state. Whoever changes an owner, a date or a design choice in the source files also changes the picture, or writes it under "Requests".
+
 ## Fri 4 Dec 2026, Dan's Claude session, second hand-over
 
 **Done**
