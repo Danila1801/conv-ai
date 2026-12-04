@@ -30,3 +30,10 @@ known.to_csv(os.path.join(RESULTS_DIR, "judge_known_answers.csv"), index=False)
 print("mean score of the judge per kind of reply (fulfilled: share of yes)")
 print(known.pivot_table(index="reply", columns="criterion", values="score", aggfunc="mean").round(2).to_string())
 print(known["score"].isna().sum(), "of", len(known), "answers could not be read")
+
+# %%
+# How much GPU memory the judge needed. The final notebook loads three models in one session, so we want to know.
+import torch
+
+for number in range(torch.cuda.device_count()):
+    print(f"GPU {number}: at most {torch.cuda.max_memory_allocated(number) / 1e9:.1f} GB in use")

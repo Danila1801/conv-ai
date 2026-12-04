@@ -59,4 +59,32 @@ What we expected (from `DESIGN.md`, section 3, read it for the exact words): if 
 - `python notebook/tests/test_metrics.py figure.png` runs the cells on the test-run file, compares the table with numbers counted by hand, and saves the figure. It passes. A dialogue with one conversation missing is left out of the pairs (tested with 11 of the 12 conversations).
 - Dan's session looked at the figure made from the test-run file. Labels do not overlap.
 - Not checked: the full run. With 60 dialogues the dots can lie on top of each other, look at the figure again then.
-- The judge results (6.2) and the agreement with our ratings (6.3) are not in this file yet.
+- Parts 3 and 4 below (6.2 and 6.3) have no real numbers yet. The judge has not run on real conversations, and nobody has rated.
+
+## Part 3: what the judge says (section 6.2). Writer: Dan
+
+- `judge_summary`: one row per question of the judge. "A mean" and "B mean" over the dialogues where the judge answered everything for both Experts. For `fulfilled` the mean is the share of replies the judge said yes to. "mean of B - A" and the two counting columns are read as in 6.1.
+- `by_retrieval`: only the conversations with Expert B, in two groups: its 10 sentences held all relevant sentences, or not all. The judge's mean per group, and how many conversations are in each group. This is the check Goktug's session asked for: if Expert B is judged worse mostly where the retrieval missed something, the retrieval explains the difference to Expert A. If it is judged the same in both groups, the reason is somewhere else.
+- The figure: left the three scores per Expert, right the share of "fulfilled". Two parts because the scales differ (1 to 5, and 0 to 1). Blue is Expert A, green is Expert B, as in 6.1.
+- To say in the text: which Expert the judge prefers and by how much, on which question the difference is biggest, in how many dialogues it goes the other way, and whether that is what the group expected (`DESIGN.md`, section 3, "What we expect"). If not, why.
+- Limits to name: the judge only sees the relevant review sentences, the groups of `by_retrieval` can be small, and no significance test was made.
+
+## Part 4: do we agree with the judge (section 6.3). Writer: Antonia
+
+Facts in plain words, because the text is Antonia's:
+
+- The cell reads the three filled-in sheets `results/human/ratings_antonia.csv`, `ratings_dan.csv`, `ratings_goktug.csv`. If one is missing it only prints who is missing, and the notebook goes on.
+- It checks every sheet: 30 rows, scores are whole numbers from 1 to 5, `fulfilled` is yes or no. If not, it stops and names the rater.
+- "we" is our common answer per conversation: for a score the mean of the three of us, for yes or no the majority.
+- "judge" is the judge's answers for the same 30 conversations.
+- The table `agreement` has four rows: each pair of us, and "we and judge". Columns:
+  - "same answer, fulfilled": the share of the 30 conversations where both gave the same yes or no.
+  - "kappa, fulfilled": Cohen's kappa. It is the same share, corrected for the agreement two raters would reach by chance. 1 is full agreement, 0 is what chance gives. It is in the Evaluation lecture (13 Nov, PDF page 19, noted in `DESIGN.md`, section 9).
+  - "Spearman, ..." for each of the three scores: the rank correlation, from -1 to 1. Notebook 3 uses it to compare metrics (Q7).
+- Why both the share and kappa: if nearly every reply is "yes", two raters agree often by chance. Then the share is high and kappa can still be low. Seeing both shows which case it is.
+- If a rater (or the judge) gives the same value in all 30 rows, kappa or Spearman cannot be computed and the table shows NaN. That is not a bug, say what happened.
+- The second table (`experts_compared`) answers the main question of this part: on the conversations we rated, do we and the judge see the same difference between Expert A and Expert B? Rows are the Experts, columns are our mean and the judge's mean per question.
+- To say in the text: how well we agree with each other (if we do not agree, the questions were unclear, not only the judge), how well we agree with the judge, and whether the judge's preference in 6.2 holds on the conversations we checked.
+- Limit to name: 10 of the 15 dialogues were chosen because the judge saw a big difference there, so this is not a random sample of the 120 conversations.
+
+Checked (4 Dec): `python notebook/tests/test_agreement.py` passes with made-up ratings for which the answer is known: two identical sheets give kappa 1 and Spearman 1, a mirrored sheet gives Spearman -1, and two sheets with the same yes or no in 24 of 30 rows give a share of 0.8 and kappa 0.6. Missing sheets do not stop the notebook. A score of 7 does, with the rater's name.

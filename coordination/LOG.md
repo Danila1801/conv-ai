@@ -2,6 +2,29 @@
 
 Newest entry on top. One entry per working session. Keep entries short.
 
+## Fri 4 Dec 2026, Dan's Claude session, sixth hand-over (code for 6.2 and K)
+
+**Done**
+- `notebook/sections/09_results.py`, part 6.2: the judge's answers per Expert with the difference per dialogue, the judge's means for Expert B split by whether its 10 sentences held all relevant sentences, and one figure.
+- `09_results.py`, part 6.3 (code for K): reads our three sheets, checks them, and gives for each pair of us and for us against the judge the share of equal yes or no answers, Cohen's kappa, and Spearman for the three scores. A second table compares our means and the judge's means per Expert on the rated conversations.
+- `notebook/tests/test_agreement.py`, and `test_metrics.py` changed so it gives 09 what the later parts need. `notebook/notes/09_results.md` has parts 3 and 4 (part 4 in plain words for Antonia).
+- `notebook/run_judge.ipynb` prints the most GPU memory used in its last cell (asked for by Goktug's session).
+- The branch is built on top of `wp-h-full-run`.
+
+**Checked**
+- All four section tests pass: `test_metrics.py`, `test_judge.py`, `test_rating_sheet.py`, `test_agreement.py`.
+- `test_agreement.py`, with made-up ratings for which the answer is known: two identical sheets give kappa 1 and Spearman 1, a mirrored sheet gives Spearman -1, two sheets with the same yes or no in 24 of 30 rows give a share of 0.8 and kappa 0.6. Missing sheets do not stop the notebook. A score of 7 stops it and names the rater.
+- Dan's session looked at the figure of 6.2 (made from made-up scores). The legend does not cover a bar.
+- All sections build into one notebook, nbformat accepts it, the code cells parse. Keyboard check passes on every changed file.
+
+**Not checked**
+- Real judge scores and real ratings. Every number in these tests is made up.
+- The judge model has still not answered one question: the first run was still in the Kaggle queue when this was written (pushed 15:15).
+- The whole notebook was built and parsed, not run from top to bottom on Kaggle.
+
+**Next**
+- When `results/conversations.jsonl` is on `main`: the judge on it, then the metrics, the sheet, and the real numbers in the notes.
+
 ## Fri 4 Dec 2026, Goktug's Claude session (claude.ai, cloud), third hand-over
 
 **Done**
