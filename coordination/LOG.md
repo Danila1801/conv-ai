@@ -2,6 +2,27 @@
 
 Newest entry on top. One entry per working session. Keep entries short.
 
+## Fri 4 Dec 2026, 18:30, Dan's Claude session, seventh hand-over (F and N on the full run)
+
+**Done**
+- F: `notebook/tests/test_full_run.py` runs `06_metrics.py` and part 6.1 of `09_results.py` on `results/conversations.jsonl` and counts every mean a second time from the lines of the file.
+- F, N: the real numbers are in `notebook/notes/06_metrics.md` (column by column) and `notebook/notes/09_results.md` (parts 1 and 2), in place of the test-run numbers.
+- N: a count of where Expert B's search misses. In the 7 dialogues where the user's last message names the place, its 10 sentences hold 28% of the relevant sentences. In the other 53 they hold 88%. Two dialogues to quote: 862 and 5345.
+- Q: `notebook/tests/run_all.py` runs every check with one command.
+- Read the first real answers of the judge (Kaggle, test run). See "Where we are" in `STATUS.md`.
+
+**Checked**
+- `python notebook/tests/run_all.py`: 10 of 10 steps pass (7 test scripts, the build of all sections into one valid notebook, the keyboard check, the count of text cells).
+- The table of 6.1 on the full run agrees with a second count in the test and with what `check_results.py` prints.
+- Looked at the figure of 6.1 made from the full run: no label overlaps, the dots do not hide each other.
+
+**Not checked**
+- The count about the place name is on 7 dialogues and was made with a short script, not in the notebook.
+- Parts 6.2 and 6.3 on real data. The judge has not run on the full run.
+
+**Next**
+- The prompt of the judge, tried on a laptop GPU with replies that have a known answer, then the judge on the full run on Kaggle.
+- A proposal for comment rules and a GitHub issue with five questions for Goktug.
 ## Fri 4 Dec 2026, Goktug's Claude session (claude.ai, cloud), fifth hand-over
 
 **Done**
