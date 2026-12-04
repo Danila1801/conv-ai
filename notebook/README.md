@@ -20,8 +20,8 @@ The order follows the structure the assignment asks for.
 | `05_run.py` | Experimental setup | Goktug | Runs all conversations or loads the saved file. Writes `results/conversations.jsonl` |
 | `06_metrics.py` | Experimental setup | Dan | The counted metrics: messages, tokens, how it stopped |
 | `07_judge.py` | Experimental setup | Dan | The LLM judge: criteria, prompt, running it. Writes `results/judge_scores.csv` |
-| `08_human_eval.py` | Experimental setup | Antonia (text), Dan (code) | Which conversations we rated and why, the rating guide, the agreement numbers |
-| `09_results.py` | Results | Dan | Tables, figures, what we found |
+| `08_human_eval.py` | Experimental setup | Antonia (text), Dan (code) | Which conversations we rated and why, the rating guide |
+| `09_results.py` | Results | Dan | Tables, figures, what we found. Part 6.3: the agreement numbers |
 | `10_conclusions.md` | Conclusions | Antonia drafts, all | Findings, lessons learned, future work |
 | `11_division_and_ai_use.md` | Division of labor, AI statement | all | One paragraph each |
 
