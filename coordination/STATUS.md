@@ -1,6 +1,6 @@
 # Status
 
-Last updated: Fri 4 Dec 2026, 15:10, by Dan's Claude session (row C, the first line of "Where we are", Dan's lines under "In progress" and "Waiting on a person", one request moved to "Done"). Before that, same day: Goktug's Claude session (second hand-over of the day).
+Last updated: Fri 4 Dec 2026, 15:20, by Dan's Claude session (row C, the first line of "Where we are", Dan's lines under "In progress" and "Waiting on a person", one request moved to "Done"). Before that, same day: Goktug's Claude session (second hand-over of the day).
 
 ## Where we are
 
@@ -24,9 +24,9 @@ States: not started, in progress, in review, done, blocked.
 | D | Beginner and two Experts | Goktug | in review | `wp-d-agents` | Code done. Expert B is retrieval (10 closest review sentences). The text cells are still to write, by Dan (see M). Notes: `notebook/notes/04_methodology.md` |
 | E | Conversation loop and stopping | Goktug | in review | `wp-d-agents` | Code done. Loop test passes (32 scripted conversations). 12 of 12 real test conversations end by the tag |
 | F | Counted metrics and plots | Dan | in review | `wp-f-metrics` | `06_metrics.py` (one row per conversation) and the first part of `09_results.py` (table per Expert, difference per dialogue, how it stopped, share of relevant sentences Expert B got, one figure). Tested on the pilot 3 file. Built on top of `wp-c-data`, merge that one first. Left: run it on the full run, Dan reads the code and writes three text cells |
-| G | LLM judge | Dan | not started | `wp-g-judge` | Criteria are in `DESIGN.md`, section 8. Can be built on the pilot 3 file |
+| G | LLM judge | Dan | in review | `wp-g-judge` | `07_judge.py`: Qwen2.5-3B, greedy, the four questions of `DESIGN.md` section 8, one per call, JSON in tags, a second try, answers saved in `results/judge_scores.csv`. Test without the model passes. `notebook/run_judge.ipynb` runs only the judge on saved conversations. A first run with the real model on the pilot 3 file is on Kaggle (pushed 4 Dec 15:15). Built on top of `wp-f-metrics`. Left: the judge on the full run, Dan reads the code and writes two text cells |
 | H | Full run | Goktug | not started | `wp-d-agents` | Sat 5 Dec on Kaggle. 60 dialogues x 2 Experts, under one hour. `notebook/run_conversations.ipynb` is ready |
-| I | Rating guide and sheet | Antonia | not started | | Can start now. Criteria and scales are in `DESIGN.md`, sections 8 and 9 |
+| I | Rating guide and sheet | Antonia | not started | | Can start now. Criteria and scales are in `DESIGN.md`, sections 8 and 9. The exact four questions the judge gets and the words of the 1 to 5 scale are at the top of `notebook/sections/07_judge.py` (`JUDGE_CRITERIA`, `SCALE`). Use the same words in the guide, so we and the judge answer the same questions |
 | J | Human ratings | all | not started | | Sun 6 Dec. Needs H and G first |
 | K | Agreement | Antonia | not started | | |
 | L to O | Notebook text | see `WORKSPLIT.md` | not started | | Written by us, not by Claude (rubric). M (text of sections 2, 4 and 5) moved from Goktug to Dan on 4 Dec. Facts for it: `notebook/notes/02_setup.md`, `04_methodology.md`, `05_run.md` |
@@ -37,7 +37,7 @@ States: not started, in progress, in review, done, blocked.
 ## In progress right now
 
 - Goktug's session: D and E are in review. Next is the full run (H), which a person starts on Kaggle.
-- Dan's session: the check of the draw works without the file now (second pull request of `wp-c-data`). F is in a pull request (`wp-f-metrics`). Next: G (`wp-g-judge`), built on `results/pilot/pilot3_conversations.jsonl`, due Sat 5 Dec.
+- Dan's session: the check of the draw works without the file now (second pull request of `wp-c-data`). F (`wp-f-metrics`) and G (`wp-g-judge`) are in pull requests, both tested on `results/pilot/pilot3_conversations.jsonl`. Next: read the first real judge answers when the Kaggle run is back, then the code for the rating set and the rating sheet (`08_human_eval.py`).
 
 ## Waiting on a person
 
@@ -56,7 +56,9 @@ States: not started, in progress, in review, done, blocked.
 - **Dan: the text cells of `02_setup.py`, `04_methodology.py` and `05_run.py` are yours now** (the lines that start with "Text to write (Dan)"). Due Mon 7 Dec. The facts, numbers and lecture pages are in `notebook/notes/`. Ask Goktug about the code.
 - **Goktug: open the model card of `sentence-transformers/all-MiniLM-L6-v2`** before it is named in the notebook (rule 2). No session has opened it.
 - **Dan:** read `notebook/sections/03_data.py` until you can explain every line, and write its four text cells in your own words (the marked lines in square brackets, facts are in `notebook/notes/03_data.md`). `python notebook/tests/check_text_cells.py` lists every text cell that is still to write, in all section files (13 on 4 Dec, all Dan's).
-- **Antonia:** the rating guide (I) can start today. The TA questions go to Canvas Discussions (B).
+- **After the full run: the judge has to run on it (Sat 5 Dec), before the rating sheet can be made.** `notebook/run_judge.ipynb` does only that: it downloads `results/conversations.jsonl` from `main`, runs the judge (480 calls) and writes `results/judge_scores.csv`. So the conversations file has to be on `main` first (or the address at the top of the notebook is changed to the branch). Dan's session can start it through the Kaggle API. By hand it is the same five steps as for the full run, with this notebook and `results/judge_scores.csv` as the file to download.
+- **Dan: one choice for the judge, before it runs on the full run.** Goktug's session asked whether the judge needs a fifth question, "does the reply speak to the user". The code keeps four questions and adds the words "as a turn of the service that speaks to the user" to the appropriateness question. A fifth question means 120 more judge calls and 30 more ratings for each of us. Say so if you want it different (`notebook/notes/07_judge.md`, part 1).
+- **Antonia:** the rating guide (I) can start today. The four questions and the scale words are at the top of `notebook/sections/07_judge.py`. The TA questions go to Canvas Discussions (B).
 - **All:** did the teachers send feedback after the progress form? If yes, put it in `docs/`.
 - **Goktug or Dan: merge the second pull request of `wp-c-data` before the full run.** (The first one and the one of `wp-d-agents` were merged by Goktug on 4 Dec.) Then take `notebook/run_conversations.ipynb` for the full run from `main` after that merge. The older copy runs too, but without the check of the 60 dialogues. The branches `final-project-setup` and `wp-a-design` are fully inside `main` and can be deleted on GitHub.
 
@@ -66,7 +68,8 @@ Format: date, from, to, what is needed, what breaks without it.
 
 Open:
 
-- None on 4 Dec, 15:10.
+- 4 Dec, Dan's session -> Goktug's session: `07_judge.py` has two settings of its own at its top, `JUDGE_MODEL_NAME` and `JUDGE_MAX_NEW_TOKENS`. `02_setup.py` is where every number we chose stands, and it is your file. If you want them there, move the two lines (the judge section only reads them). Nothing breaks if they stay.
+- 4 Dec, Dan's session -> Goktug's session: when the full run is done, `results/conversations.jsonl` has to reach `main` quickly, because `notebook/run_judge.ipynb` downloads it from there. Without it the judge cannot run, and without the judge's scores the rating sheet for Sun 6 Dec cannot be made.
 
 Done:
 
