@@ -25,11 +25,11 @@ A shape with a dashed edge is a file.
 
 ## Where we are
 
-Snapshot of Fri 4 Dec 2026, 15:30. The live state is the board in `coordination/STATUS.md`.
+Snapshot of Fri 4 Dec 2026, 15:45. The live state is the board in `coordination/STATUS.md`.
 
 - **On `main`:** the design (draft 3, not agreed by all three yet), the data section with the fixed list of 60 dialogues, the Beginner and both Experts, the conversation loop, and the notebook for the full run (`notebook/run_conversations.ipynb`).
-- **Open:** pull request #9, a small follow-up to the data section.
-- **Not started:** the full run (H), the counted metrics (F), the judge (G), the rating guide (I) and all text of the notebook.
+- **In pull requests, not merged yet:** #9 (a small follow-up to the data section), #10 (F, the counted metrics), #11 (G, the judge) and #12 (the code that picks the 30 conversations and writes the rating sheet). F and G are tested on the file of the third test run. They run on the real file after the full run.
+- **Not started:** the full run (H), the rating guide (I), the questions to the TAs (B) and all text of the notebook.
 
 Everything waits for the full run on Sat 5 Dec. Three things come before it:
 
@@ -202,7 +202,7 @@ flowchart TB
 ```
 
 - The full run (H) is the step everything else waits for: F, G, J and K all need its file, `results/conversations.jsonl`.
-- F and G do not wait with the code. They are built now on `results/pilot/pilot3_conversations.jsonl`, which has the final file format. They run on the full file when it is there.
+- F and G do not wait with the code. They are built and tested on `results/pilot/pilot3_conversations.jsonl`, which has the final file format. They run on the full file when it is there.
 - B has no arrow. Mon 7 Dec is the last useful day to post the questions. Until an answer comes, the defaults in `docs/ta-questions.md` hold.
 - What "done" means for each letter is in `WORKSPLIT.md`.
 
@@ -227,7 +227,7 @@ We hand in one .ipynb. While we work, each section is its own file in `notebook/
 
 The rubric has 15 points for the notebook. The last 2 are for presentation quality, over the whole notebook: code and text clearly written, and authored by the students. So every text cell is written by its owner, in their own words. The facts and numbers for the text are in `notebook/notes/`.
 
-On 4 Dec the files `02` to `05` exist. The others are made by their owner when the work starts.
+A file is made by its owner when the work on it starts.
 
 What the sections of the evaluation pass to each other. Every file in the picture is saved in `results/`:
 
