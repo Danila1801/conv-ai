@@ -76,6 +76,7 @@ In `notebook/tests/`, not part of the hand-in:
 | `test_loop.py` | Runs the conversation loop with canned replies in place of the model. Checks every way a conversation can end, that the Beginner never gets a review sentence, and that `05_run.py` saves, sets the seed and does not run a saved conversation again. Takes under a minute, needs no GPU |
 | `run_small.py <out dir> 508,1143` | Runs a few dialogues through `02_setup`, `03_data`, `04_methodology` and `05_run` with the real model. About a minute per conversation on a CPU |
 | `load_sections.py` | Runs section files as plain Python in one namespace, like the cells of one notebook |
+| `check_text_cells.py` | Lists the text cells that are still to write (lines with "Text to write (" or "writes this text cell") and ends with an error while one is left. Without arguments it reads `notebook/sections`, or give it a built notebook. Run it before the hand-in notebook is built |
 
 Run them from the top folder of the repo, because `03_data.py` looks for `data/` and `results/dialogue_ids.json` there.
 

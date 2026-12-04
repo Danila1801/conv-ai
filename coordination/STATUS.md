@@ -1,9 +1,10 @@
 # Status
 
-Last updated: Fri 4 Dec 2026, by Goktug's Claude session (second hand-over of the day). Before that, same day: Dan's Claude session (row C, Dan's line under "Waiting on a person", the requests).
+Last updated: Fri 4 Dec 2026, 15:00, by Dan's Claude session (row C, the first line of "Where we are", Dan's lines under "In progress" and "Waiting on a person", one request moved to "Done"). Before that, same day: Goktug's Claude session (second hand-over of the day).
 
 ## Where we are
 
+- **4 Dec, 14:53: Goktug merged the pull requests of `wp-c-data` and `wp-d-agents`.** `main` now has the four section files (`02` to `05`), the notebook for the full run and the pilot files. The lines and board rows below that still say "pull request open" or name the branch `wp-d-agents` are from before the merge (they are Goktug's rows).
 - `main` holds the clean start of 4 Dec. Work is on one branch per work package, each with a pull request.
 - **The agents and the conversation loop are written and tested** (branch `wp-d-agents`, pull request open). They are notebook sections now: `notebook/sections/02_setup.py`, `04_methodology.py`, `05_run.py`.
 - `DESIGN.md` is draft 3. Four choices changed after the pilots. They are listed at its top and under "Waiting on a person" below.
@@ -19,7 +20,7 @@ States: not started, in progress, in review, done, blocked.
 | --- | --- | --- | --- | --- | --- |
 | A | Design decisions | Goktug | in review | `wp-d-agents` | Draft 3. All three have to read the table at its top and say yes or no |
 | B | Questions to the TAs | Antonia | not started | | Office hours were cancelled. Post on Canvas Discussions by Mon 7 Dec, or we keep the defaults. Question 6 (rubric) is answered |
-| C | Data and choice of dialogues | Dan | in review | `wp-c-data` | `notebook/sections/03_data.py` and `results/dialogue_ids.json` are in the pull request of 4 Dec. The list is the same as `pick_dialogues(60, 3407)` in `pilot/pilot_v2.py`. Left: Dan reads the code and writes the four text cells (facts in `notebook/notes/03_data.md`) |
+| C | Data and choice of dialogues | Dan | in review | `wp-c-data` | The first pull request is merged (4 Dec). A second, small one is open: the 60 ids are written into `03_data.py`, so the check of the draw also runs on Kaggle, and `run_conversations.ipynb` is built again. **Merge it before the full run.** Left after that: Dan reads the code and writes the four text cells (facts in `notebook/notes/03_data.md`) |
 | D | Beginner and two Experts | Goktug | in review | `wp-d-agents` | Code done. Expert B is retrieval (10 closest review sentences). The text cells are still to write, by Dan (see M). Notes: `notebook/notes/04_methodology.md` |
 | E | Conversation loop and stopping | Goktug | in review | `wp-d-agents` | Code done. Loop test passes (32 scripted conversations). 12 of 12 real test conversations end by the tag |
 | F | Counted metrics and plots | Dan | not started | `wp-f-metrics` | Can start on `results/pilot/pilot3_conversations.jsonl`, which has the final format |
@@ -36,7 +37,7 @@ States: not started, in progress, in review, done, blocked.
 ## In progress right now
 
 - Goktug's session: D and E are in review. Next is the full run (H), which a person starts on Kaggle.
-- Dan's session: C is in a pull request (`wp-c-data`). F and G start on `results/pilot/pilot3_conversations.jsonl`.
+- Dan's session: the check of the draw works without the file now (second pull request of `wp-c-data`). Next: F (`wp-f-metrics`) and G (`wp-g-judge`), built on `results/pilot/pilot3_conversations.jsonl`, both due Sat 5 Dec.
 
 ## Waiting on a person
 
@@ -54,10 +55,10 @@ States: not started, in progress, in review, done, blocked.
   4. The text cells of the notebook are written by you. Claude sessions give notes in `notebook/notes/`. Dan writes the text of sections 2, 4 and 5 (Goktug's decision of 4 Dec).
 - **Dan: the text cells of `02_setup.py`, `04_methodology.py` and `05_run.py` are yours now** (the lines that start with "Text to write (Dan)"). Due Mon 7 Dec. The facts, numbers and lecture pages are in `notebook/notes/`. Ask Goktug about the code.
 - **Goktug: open the model card of `sentence-transformers/all-MiniLM-L6-v2`** before it is named in the notebook (rule 2). No session has opened it.
-- **Dan:** read `notebook/sections/03_data.py` until you can explain every line, and write its four text cells in your own words (the marked lines in square brackets, facts are in `notebook/notes/03_data.md`). Then merge the pull request of `wp-c-data`, or ask Goktug to. (Done 4 Dec: Dan's session started and read `CLAUDE.md`.)
+- **Dan:** read `notebook/sections/03_data.py` until you can explain every line, and write its four text cells in your own words (the marked lines in square brackets, facts are in `notebook/notes/03_data.md`). `python notebook/tests/check_text_cells.py` lists every text cell that is still to write, in all section files (13 on 4 Dec, all Dan's).
 - **Antonia:** the rating guide (I) can start today. The TA questions go to Canvas Discussions (B).
 - **All:** did the teachers send feedback after the progress form? If yes, put it in `docs/`.
-- **Goktug or Dan:** merge the pull request of `wp-c-data` first, then the one of `wp-d-agents` (it is built on top of `wp-c-data`, because the agents need the data section). The branches `final-project-setup` and `wp-a-design` are fully inside `main` and can be deleted on GitHub.
+- **Goktug or Dan: merge the second pull request of `wp-c-data` before the full run.** (The first one and the one of `wp-d-agents` were merged by Goktug on 4 Dec.) Then take `notebook/run_conversations.ipynb` for the full run from `main` after that merge. The older copy runs too, but without the check of the 60 dialogues. The branches `final-project-setup` and `wp-a-design` are fully inside `main` and can be deleted on GitHub.
 
 ## Requests between work packages
 
@@ -65,11 +66,12 @@ Format: date, from, to, what is needed, what breaks without it.
 
 Open:
 
-- 4 Dec, Goktug's session -> Dan's session: on Kaggle `results/dialogue_ids.json` is not there, so `03_data.py` writes it and the check of the draw does not run. If the full run is started from the built notebook alone, nothing compares its 60 dialogues with the saved list. Needed before the full run on Sat 5 Dec: a check that also works without the file (for example the 60 ids written into the section), or the file fetched from GitHub. Without it, a different Python version on Kaggle could change the sample and we would only see it afterwards. Until then: after the run, compare the dialogue ids in `conversations.jsonl` with `results/dialogue_ids.json`.
 - 4 Dec, Goktug's session -> Dan's session: `06_metrics.py` should report, for Expert B, the share of `gold_reviews` that is in `retrieved_sentences` (`DESIGN.md`, section 7). It explains where Expert B is worse. Needed for the results text on Mon 7 Dec.
 
 Done:
 
+- 4 Dec, Goktug's session -> Dan's session: a check of the draw that also works on Kaggle, where `results/dialogue_ids.json` is not there. Done 4 Dec by Dan's session (second pull request of `wp-c-data`): the 60 ids are written into `03_data.py` as `FIXED_IDS` and the draw is checked against them with `assert`. The file stays as the copy to read, and is checked against the same list when it is there. `notebook/run_conversations.ipynb` was built again with the command in `notebook/README.md`, only the cell of `03_data.py` differs. Tested without the file and with another seed: see `coordination/LOG.md`.
+- 4 Dec, Goktug's session -> Dan's session: a check that fails while a marked text line is left, also for "Text to write (". Done 4 Dec: `notebook/tests/check_text_cells.py`.
 - 4 Dec, Dan's session -> Goktug's session: the seed is set before each conversation and saved in `config.conversation_seed`. Done 4 Dec in `05_run.py`. It is `SEED` plus the dialogue id, the same for both Experts of a dialogue, so the pair differs only in the Expert. Tested on a CPU: see `coordination/LOG.md`.
 - 4 Dec, Dan's session -> Goktug's session: a field `hidden_tokens` per message. Not needed any more: Expert B is retrieval now and has no hidden work. The `hidden` field is gone, every token in `new_tokens` is in `text`. `DESIGN.md`, section 7, is changed to match.
 - 4 Dec, Dan's session -> Goktug's session: files are opened with `encoding="utf-8"`. Done 4 Dec in `05_run.py` and the tests. `02_setup.py` opens no files.

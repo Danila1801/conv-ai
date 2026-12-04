@@ -79,15 +79,28 @@ def place_of(dialogue_id):
     return k["domain"], str(k["entity_id"]), knowledge_base[k["domain"]][str(k["entity_id"])]["name"]
 
 
-# The list is fixed in results/dialogue_ids.json. If the file is there, we check that the draw gives
-# the same dialogues. So a change in the data repository or in Python cannot change our sample unnoticed.
-# If the file is not there, we write it.
+# The 60 dialogues are fixed. The list is written out here, and we check that the draw gives the same
+# dialogues. So a change in the data repository or in Python cannot change our sample unnoticed.
+# The list stands in the notebook itself, so the check also runs on Kaggle, where our repository is not there.
+FIXED_IDS = [
+    65, 112, 202, 249, 508, 556, 862, 937, 957, 961,
+    1012, 1046, 1143, 1405, 1504, 1547, 1553, 1639, 1790, 1823,
+    1836, 1840, 2028, 2162, 2174, 2265, 2321, 2434, 2511, 2523,
+    2623, 2725, 2758, 2965, 2966, 3003, 3077, 3127, 3325, 3385,
+    3418, 3436, 3502, 3512, 3519, 3577, 3638, 3965, 3999, 4039,
+    4401, 4425, 4523, 4798, 4910, 4986, 5052, 5109, 5187, 5345,
+]
+assert DIALOGUE_IDS == FIXED_IDS, "the draw differs from the fixed list of dialogues"
+print("the draw gives the fixed list of", len(DIALOGUE_IDS), "dialogues")
+
+# results/dialogue_ids.json holds the same list with the place of each dialogue, to read on GitHub.
+# If the file is there, it must agree with the list above. If it is not there, we write it.
 IDS_FILE = os.path.join("results", "dialogue_ids.json")
 if os.path.exists(IDS_FILE):
     with open(IDS_FILE, encoding="utf-8") as f:
         saved_ids = json.load(f)["dialogue_ids"]
-    assert saved_ids == DIALOGUE_IDS, "the draw differs from the saved list in " + IDS_FILE
-    print("the draw gives the same", len(DIALOGUE_IDS), "dialogues as", IDS_FILE)
+    assert saved_ids == FIXED_IDS, "the fixed list differs from the saved list in " + IDS_FILE
+    print("same list as in", IDS_FILE)
 else:
     os.makedirs("results", exist_ok=True)
     rows = []
