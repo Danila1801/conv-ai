@@ -4,7 +4,7 @@ Last updated: Fri 4 Dec 2026, by Goktug's Claude session (rows A and H, Goktug's
 
 ## Where we are
 
-- **The full run is done** (Fri 4 Dec). Antonia put the Kaggle output on `main` under `results/pilotto/`. The pull request of `wp-h-results` moves it to `results/conversations.jsonl`. All 120 conversations are there and end by the answer tag in 3 messages.
+- **The full run is done** (Fri 4 Dec). Antonia put the Kaggle output on `main` twice, under `results/pilotto/` and `results/conversation2/` (the same file both times). The pull request of `wp-h-results` moves it to `results/conversations.jsonl`. All 120 conversations are there and end by the answer tag in 3 messages.
 - **4 Dec, 14:53: Goktug merged the pull requests of `wp-c-data` and `wp-d-agents`.** `main` now has the four section files (`02` to `05`), the notebook for the full run and the pilot files. The lines and board rows below that still say "pull request open" or name the branch `wp-d-agents` are from before the merge (they are Goktug's rows).
 - `main` holds the clean start of 4 Dec. Work is on one branch per work package, each with a pull request.
 - **The agents and the conversation loop are written and tested**. They are notebook sections now: `notebook/sections/02_setup.py`, `04_methodology.py`, `05_run.py`.
@@ -98,4 +98,4 @@ Done:
 | 4 Dec | Goktug | The known weak points of the test runs (no follow-up questions, three tuning dialogues in the list of 60) do not block anything and nothing is changed for them. What counts is full marks on the rubric | They are described in `results/pilot/pilot2-findings.md` and belong in the discussion of the results, not in the plan |
 | 4 Dec | Goktug | Dan writes the text cells of sections 2, 4 and 5 (work package M). Goktug keeps their code | Goktug's decision |
 | 4 Dec | Goktug | The full run was started on Kaggle on Fri 4 Dec, a day early, with the draft 3 defaults | It was ready, and everything after it waits for its file |
-| 4 Dec | Goktug's session | The file of the full run moves from `results/pilotto/conversations_1_data/` to `results/conversations.jsonl`, its Kaggle log to `results/full_run_kaggle_log.json` | The notebooks download it from `results/conversations.jsonl`. The copy of `dialogue_ids.json` there was the same as `results/dialogue_ids.json` and was removed |
+| 4 Dec | Goktug's session | The file of the full run moves from `results/pilotto/conversations_1_data/` to `results/conversations.jsonl`, its Kaggle log to `results/full_run_kaggle_log.json`. The second copy in `results/conversation2/` is removed | The notebooks download it from `results/conversations.jsonl`. The copy of `dialogue_ids.json` there was the same as `results/dialogue_ids.json` and was removed |

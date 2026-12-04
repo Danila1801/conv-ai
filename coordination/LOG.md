@@ -7,6 +7,7 @@ Newest entry on top. One entry per working session. Keep entries short.
 **Done**
 - H: the file of the full run moves to `results/conversations.jsonl` (Antonia had put the Kaggle output on `main` under `results/pilotto/conversations_1_data/`). The Kaggle log goes to `results/full_run_kaggle_log.json`. The copy of `dialogue_ids.json` was removed, it was the same file.
 - `notebook/README.md`: the agreement numbers are in `09_results.py`, part 6.3 (asked for by Dan's session).
+- Antonia pushed the same output again at 17:31 as `results/conversation2/`. It is byte for byte the same as the first copy (checked with md5sum), so it is removed too.
 
 **Checked**
 - `check_results.py` on the file: 120 conversations, the 60 dialogues of `results/dialogue_ids.json`, both Experts each, same first message and seed per pair, no cut-off line. 120 of 120 end by the answer tag in 3 messages, no format problem.
