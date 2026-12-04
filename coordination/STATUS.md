@@ -1,6 +1,6 @@
 # Status
 
-Last updated: Fri 4 Dec 2026, 15:00, by Dan's Claude session (row C, the first line of "Where we are", Dan's lines under "In progress" and "Waiting on a person", one request moved to "Done"). Before that, same day: Goktug's Claude session (second hand-over of the day).
+Last updated: Fri 4 Dec 2026, 15:10, by Dan's Claude session (row C, the first line of "Where we are", Dan's lines under "In progress" and "Waiting on a person", one request moved to "Done"). Before that, same day: Goktug's Claude session (second hand-over of the day).
 
 ## Where we are
 
@@ -23,7 +23,7 @@ States: not started, in progress, in review, done, blocked.
 | C | Data and choice of dialogues | Dan | in review | `wp-c-data` | The first pull request is merged (4 Dec). A second, small one is open: the 60 ids are written into `03_data.py`, so the check of the draw also runs on Kaggle, and `run_conversations.ipynb` is built again. **Merge it before the full run.** Left after that: Dan reads the code and writes the four text cells (facts in `notebook/notes/03_data.md`) |
 | D | Beginner and two Experts | Goktug | in review | `wp-d-agents` | Code done. Expert B is retrieval (10 closest review sentences). The text cells are still to write, by Dan (see M). Notes: `notebook/notes/04_methodology.md` |
 | E | Conversation loop and stopping | Goktug | in review | `wp-d-agents` | Code done. Loop test passes (32 scripted conversations). 12 of 12 real test conversations end by the tag |
-| F | Counted metrics and plots | Dan | not started | `wp-f-metrics` | Can start on `results/pilot/pilot3_conversations.jsonl`, which has the final format |
+| F | Counted metrics and plots | Dan | in review | `wp-f-metrics` | `06_metrics.py` (one row per conversation) and the first part of `09_results.py` (table per Expert, difference per dialogue, how it stopped, share of relevant sentences Expert B got, one figure). Tested on the pilot 3 file. Built on top of `wp-c-data`, merge that one first. Left: run it on the full run, Dan reads the code and writes three text cells |
 | G | LLM judge | Dan | not started | `wp-g-judge` | Criteria are in `DESIGN.md`, section 8. Can be built on the pilot 3 file |
 | H | Full run | Goktug | not started | `wp-d-agents` | Sat 5 Dec on Kaggle. 60 dialogues x 2 Experts, under one hour. `notebook/run_conversations.ipynb` is ready |
 | I | Rating guide and sheet | Antonia | not started | | Can start now. Criteria and scales are in `DESIGN.md`, sections 8 and 9 |
@@ -37,7 +37,7 @@ States: not started, in progress, in review, done, blocked.
 ## In progress right now
 
 - Goktug's session: D and E are in review. Next is the full run (H), which a person starts on Kaggle.
-- Dan's session: the check of the draw works without the file now (second pull request of `wp-c-data`). Next: F (`wp-f-metrics`) and G (`wp-g-judge`), built on `results/pilot/pilot3_conversations.jsonl`, both due Sat 5 Dec.
+- Dan's session: the check of the draw works without the file now (second pull request of `wp-c-data`). F is in a pull request (`wp-f-metrics`). Next: G (`wp-g-judge`), built on `results/pilot/pilot3_conversations.jsonl`, due Sat 5 Dec.
 
 ## Waiting on a person
 
@@ -66,10 +66,11 @@ Format: date, from, to, what is needed, what breaks without it.
 
 Open:
 
-- 4 Dec, Goktug's session -> Dan's session: `06_metrics.py` should report, for Expert B, the share of `gold_reviews` that is in `retrieved_sentences` (`DESIGN.md`, section 7). It explains where Expert B is worse. Needed for the results text on Mon 7 Dec.
+- None on 4 Dec, 15:10.
 
 Done:
 
+- 4 Dec, Goktug's session -> Dan's session: for Expert B, the share of `gold_reviews` that is in `retrieved_sentences`. Done 4 Dec (`wp-f-metrics`): the column `gold_found` in `06_metrics.py`, and two printed lines in `09_results.py` (the mean over the dialogues, and in how many dialogues it got all or none). On the pilot 3 file: 74%, all in 3 of 6, none in 1.
 - 4 Dec, Goktug's session -> Dan's session: a check of the draw that also works on Kaggle, where `results/dialogue_ids.json` is not there. Done 4 Dec by Dan's session (second pull request of `wp-c-data`): the 60 ids are written into `03_data.py` as `FIXED_IDS` and the draw is checked against them with `assert`. The file stays as the copy to read, and is checked against the same list when it is there. `notebook/run_conversations.ipynb` was built again with the command in `notebook/README.md`, only the cell of `03_data.py` differs. Tested without the file and with another seed: see `coordination/LOG.md`.
 - 4 Dec, Goktug's session -> Dan's session: a check that fails while a marked text line is left, also for "Text to write (". Done 4 Dec: `notebook/tests/check_text_cells.py`.
 - 4 Dec, Dan's session -> Goktug's session: the seed is set before each conversation and saved in `config.conversation_seed`. Done 4 Dec in `05_run.py`. It is `SEED` plus the dialogue id, the same for both Experts of a dialogue, so the pair differs only in the Expert. Tested on a CPU: see `coordination/LOG.md`.
