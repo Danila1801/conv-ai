@@ -2,6 +2,8 @@
 
 Draft 2, 25 Nov 2026. Work package A. Not agreed by the group yet: read it, and write what you would change in the pull request.
 
+**4 Dec: the pilot has run.** What it showed is in `results/pilot/pilot1-findings.md`. In short: the stopping rule works and time is no limit, but the agents did not keep their roles with these prompts, and Expert B did not keep to its step format in any of 8 conversations. A second pilot with new prompts and three other ways to build Expert B is in `pilot/pilot_v2.py`. Sections 1, 3 and 5 below are rewritten as draft 3 once it has finished.
+
 Two choices wait for the TAs (marked "waits for TA"). Six things can only be settled by running the pilot (section 11).
 
 **Changed in draft 2**, after Antonia's design notes:
