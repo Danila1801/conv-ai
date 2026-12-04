@@ -16,7 +16,7 @@
 | thinking mode | off | Notebook 4, text above `query_qwen`: it is switched off because it makes the model much slower |
 | `BEGINNER_MAX_NEW_TOKENS`, `EXPERT_MAX_NEW_TOKENS` | 300 | Our setting. Longest message in the pilots: see `results/pilot/pilot2-findings.md`. Prompting lecture PDF page 53: limit the output length |
 | `MAX_MESSAGES` | 7 | Our setting. Odd number, so the Beginner writes the last message |
-| `EMBEDDING_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Our setting. Its model card is NOT opened yet. Open it before you name it in the text |
+| `EMBEDDING_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Our setting. Model card opened 4 Dec: for information retrieval and sentence similarity, 384 numbers per sentence, cuts off after 256 word pieces (our longest review sentence has 62) |
 | `TOP_K_SENTENCES` | 10 | Our setting. Measured on the 60 dialogues: see the notes for section 4 |
 | `USE_SAVED_RESULTS` | False or True | Our switch: run everything again, or load the saved conversations |
 

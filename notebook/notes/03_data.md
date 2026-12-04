@@ -29,7 +29,10 @@ All numbers below were measured on 4 Dec 2026 by running `notebook/sections/03_d
 - Why half and half: the pool is 74% hotel. A plain random draw of 60 would give about 44 hotel and 16 restaurant dialogues.
 - Seed 3407 is the seed of the course notebooks (checked: it is in `course/notebooks/cai2026-27-a2.ipynb`).
 - `random.Random(seed)` makes its own generator. So the draw does not change when another cell uses random numbers.
-- The list is saved in `results/dialogue_ids.json`. The cell checks the draw against the file with `assert`. If the data repository or Python's `sample` ever changed, the notebook would stop there and not run on other dialogues without us noticing.
+- The 60 ids are written out in the cell as `FIXED_IDS`. The cell checks the draw against this list with `assert`. If the data repository or Python's `sample` ever changed, the notebook would stop there and not run on other dialogues without us noticing.
+- Why the list stands in the cell and not only in a file: the notebook runs on Kaggle, where the files of our repository are not there. With the list in the cell the check runs everywhere (changed 4 Dec, before that the check needed the file).
+- `results/dialogue_ids.json` holds the same list with the place of each dialogue, to read on GitHub. If the file is there, the cell checks that it agrees with `FIXED_IDS`. If it is not there, the cell writes it.
+- Checked 4 Dec: with seed 3407 the cell passes with and without the file, and the file it writes is the same as the one in the repo. With another seed (1) it stops with the `assert` message.
 - The list is the same as `pick_dialogues(60, 3407)` in `pilot/pilot_v2.py` (checked 4 Dec by running both on the same clone).
 - The 60 dialogues are about 39 different places.
 - Turns in the dialogue with the user: median 7, shortest 3, longest 17.

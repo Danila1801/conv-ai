@@ -2,6 +2,164 @@
 
 Newest entry on top. One entry per working session. Keep entries short.
 
+## Fri 4 Dec 2026, Dan's Claude session, sixth hand-over (code for 6.2 and K)
+
+**Done**
+- `notebook/sections/09_results.py`, part 6.2: the judge's answers per Expert with the difference per dialogue, the judge's means for Expert B split by whether its 10 sentences held all relevant sentences, and one figure.
+- `09_results.py`, part 6.3 (code for K): reads our three sheets, checks them, and gives for each pair of us and for us against the judge the share of equal yes or no answers, Cohen's kappa, and Spearman for the three scores. A second table compares our means and the judge's means per Expert on the rated conversations.
+- `notebook/tests/test_agreement.py`, and `test_metrics.py` changed so it gives 09 what the later parts need. `notebook/notes/09_results.md` has parts 3 and 4 (part 4 in plain words for Antonia).
+- `notebook/run_judge.ipynb` prints the most GPU memory used in its last cell (asked for by Goktug's session).
+- The branch is built on top of `wp-h-full-run`.
+
+**Checked**
+- All four section tests pass: `test_metrics.py`, `test_judge.py`, `test_rating_sheet.py`, `test_agreement.py`.
+- `test_agreement.py`, with made-up ratings for which the answer is known: two identical sheets give kappa 1 and Spearman 1, a mirrored sheet gives Spearman -1, two sheets with the same yes or no in 24 of 30 rows give a share of 0.8 and kappa 0.6. Missing sheets do not stop the notebook. A score of 7 stops it and names the rater.
+- Dan's session looked at the figure of 6.2 (made from made-up scores). The legend does not cover a bar.
+- All sections build into one notebook, nbformat accepts it, the code cells parse. Keyboard check passes on every changed file.
+
+**Not checked**
+- Real judge scores and real ratings. Every number in these tests is made up.
+- The judge model has still not answered one question: the first run was still in the Kaggle queue when this was written (pushed 15:15).
+- The whole notebook was built and parsed, not run from top to bottom on Kaggle.
+
+**Next**
+- When `results/conversations.jsonl` is on `main`: the judge on it, then the metrics, the sheet, and the real numbers in the notes.
+
+## Fri 4 Dec 2026, Goktug's Claude session (claude.ai, cloud), third hand-over
+
+**Done**
+- H: Goktug started the full run on Kaggle himself (Fri 4 Dec, a day early). This session did not start or see that run.
+- `notebook/tests/check_results.py`: checks the file of the full run before the metrics, the judge and the ratings are built on it.
+- Opened the model card of `sentence-transformers/all-MiniLM-L6-v2` and wrote what it says into `docs/evidence.md` (row 46), `DESIGN.md` section 3 and the notes.
+- `DESIGN.md`, sections 8 and 9: the judge's second try, the words added to the appropriateness question, and how "differ most" is counted, as Dan's session built them.
+
+**Checked**
+- `check_results.py` on `results/pilot/pilot3_conversations.jsonl`: passes with the six pilot ids. It stops with an error for the list of 60 (57 dialogues missing), for a file cut off in the last line, and for the older format of pilot 3b.
+- The model card was read in full. Measured on the 60 dialogues: the longest review sentence has 62 word pieces and the longest user message 26. The card's limit is 256.
+- The DESIGN changes were read against `07_judge.py` and `08_human_eval.py` on `wp-i-rating-sheet`.
+- Keyboard check on every changed file.
+
+**Not checked**
+- The full run itself. Its file has not reached this session. Which copy of the notebook runs on Kaggle (before or after the second pull request of `wp-c-data`) is not known here. `check_results.py` compares the dialogues with `results/dialogue_ids.json` in both cases.
+- No section code changed, so the loop test was not run again.
+
+**Next**
+- When the run is done: the file goes through `check_results.py` and to `main` in a pull request of its own, so the judge can start.
+- This branch is built on top of `wp-i-rating-sheet`. Merge the pull requests of `wp-c-data`, `wp-f-metrics`, `wp-g-judge` and `wp-i-rating-sheet` first, in that order.
+
+## Fri 4 Dec 2026, Dan's Claude session, fifth hand-over (code for I)
+
+**Done**
+- `notebook/sections/08_human_eval.py` (section 5.4, code only): picks the 15 dialogues we rate ourselves as `DESIGN.md` section 9 says (the 10 where the judge's answers for A and B are furthest apart, 5 at random from the rest) and writes `results/human/rating_sheet.csv` (30 rows, shuffled, no Expert) and `results/human/rating_key.csv`.
+- `notebook/tests/test_rating_sheet.py`, and notes for Antonia's text: `notebook/notes/08_human_eval.md` (which conversations, how to fill in the sheet).
+- The Kaggle API way is proven: the copy of pilot 1 pushed at 13:40 waited in the queue until about 15:05, ran 11 minutes, and its output file came back through the API (24 conversations).
+- The branch is built on top of `wp-g-judge`.
+
+**Checked**
+- `test_rating_sheet.py`, with 20 made-up dialogues and judge scores for which the right choice is known: the 10 dialogues come out in the expected order, 5 are drawn from the rest, a dialogue with a missing judge answer is left out, the sheet has 30 rows and no Expert column, the key leads back to the right conversations, a second run writes nothing, a changed choice stops the run.
+- Keyboard check passes on every new file.
+
+**Not checked**
+- Real judge scores. The first run of the judge with the real model is still in the Kaggle queue (pushed 15:15).
+- "A different answer to fulfilled counts 4" is a choice made in the code. No person has confirmed it.
+
+**Next**
+- The loading of our three rating files and the agreement numbers (K).
+
+## Fri 4 Dec 2026, Dan's Claude session, fourth hand-over (G)
+
+**Done**
+- G: `notebook/sections/07_judge.py`. The judge is Qwen2.5-3B with greedy decoding. It answers the four questions of `DESIGN.md`, section 8, one per call: three with a score from 1 to 5, one with yes or no. The answer is JSON inside `<JSON>` tags, as in Notebook 3. If it cannot be read, a second try shows the judge its answer and asks again. Every answer is added to `results/judge_scores.csv` right away, and a saved answer is not asked again.
+- `notebook/run_judge.ipynb`: runs only the judge on saved conversations (built from `02_setup.py`, `03_data.py`, `tests/judge_run_load.py`, `07_judge.py`, `tests/judge_known_answers.py`). Not part of the hand-in.
+- `tests/judge_known_answers.py`: for 6 dialogues the judge gets the reference answer, a reply about something else and a reply with no information. It shows whether the judge tells good from bad.
+- `notebook/tests/test_judge.py` and notes for Dan's text: `notebook/notes/07_judge.md`.
+- The branch is built on top of `wp-f-metrics`. Merge order: `wp-c-data`, `wp-f-metrics`, `wp-g-judge`.
+
+**Checked**
+- `test_judge.py`, no model, canned answers, on the pilot 3 file: the judge gets the dialogue, the relevant review sentences and the reply, and not which Expert it was. 18 kinds of answers are read as expected (with and without tags, text around the tags, score as text, out of range, broken JSON, no JSON). The second try works. 48 answers are saved (12 conversations x 4 questions), a second run asks nothing, a stopped run goes on, saved results are loaded without a call.
+- `run_judge.ipynb`: 25 cells, nbformat accepts it, its 14 code cells parse.
+- Keyboard check passes on every new file.
+
+**Not checked**
+- The judge model has not answered one question yet. The first run with the real model (the pilot 3 file, 48 answers, plus 72 for the known replies) was pushed to Kaggle through the API at 15:15 and is in the queue. So the wording of the prompt is untested: we do not know yet how often the answer can be read, or whether the scores make sense.
+- The full run.
+- Dan has not read the code yet.
+
+**Next**
+- Read the answers of the first real run, change the prompt if needed, and write the result into `notebook/notes/07_judge.md`.
+- Code for `08_human_eval.py`: the choice of the 30 conversations from the judge's scores, the rating sheet without the Expert names, and the agreement numbers.
+
+## Fri 4 Dec 2026, Dan's Claude session, third hand-over (F)
+
+**Done**
+- F: `notebook/sections/06_metrics.py`. One table `metrics` with one row per conversation: messages, tokens in total and per agent, tokens in the Expert's prompt, stopped by tag or cap, format problem, for Expert B the share of relevant sentences it got, seconds.
+- F: `notebook/sections/09_results.py`, part 6.1. A table per Expert (mean and median) with the difference per dialogue, a table of how the conversations stopped, two lines on what the retrieval of Expert B found, and one figure with three parts.
+- `notebook/tests/test_metrics.py`, and notes for Dan's text: `notebook/notes/06_metrics.md` and `09_results.md`.
+- The branch is built on top of `wp-c-data` (second pull request), so the files in `coordination/` do not clash. Merge `wp-c-data` first.
+
+**Checked**
+- `test_metrics.py` on `results/pilot/pilot3_conversations.jsonl` (6 dialogues x 2 Experts): the rows and the table give the numbers counted by hand in the file (for example dialogue 508 with Expert A: 3 messages, 152 tokens, 60 by the Beginner and 92 by the Expert). `gold_found` is 4 of 4, 3 of 4 and 0 of 5 for dialogues 508, 1143 and 2122. With one conversation taken out, its dialogue is left out of the pairs.
+- All sections together (`02` to `06` and `09`) build into a notebook with 35 cells. nbformat accepts it and its 19 code cells parse.
+- Dan's session looked at the figure made from the pilot 3 file. The two colours were checked for colour-blind readers.
+- Keyboard check passes on every new file.
+
+**Not checked**
+- The full run. `results/conversations.jsonl` does not exist yet, so every number in the notes is from the pilot 3 file.
+- The notebook was built and parsed, not run from top to bottom.
+- Dan has not read the code yet.
+
+**Next**
+- G (`07_judge.py`), then the code for the rating sheet.
+- After the full run: run `06` and `09` on the real file and put the real numbers into the notes.
+
+## Fri 4 Dec 2026, Dan's Claude session, second hand-over
+
+**Done**
+- C: the 60 dialogue ids are written into `notebook/sections/03_data.py` as `FIXED_IDS`, and the draw is checked against them. So the check also runs on Kaggle, where `results/dialogue_ids.json` is not there (asked for by Goktug's session, needed before the full run). The file stays as the copy to read. If it is there, it is checked against the same list.
+- `notebook/run_conversations.ipynb` built again with the command in `notebook/README.md`, because `03_data.py` changed.
+- `notebook/tests/check_text_cells.py`: lists the text cells that are still to write and ends with an error while one is left. It looks for "Text to write (" and "writes this text cell".
+- `notebook/notes/03_data.md`, part 3: the new facts about the fixed list.
+
+**Checked**
+- `03_data.py` with seed 3407, in the repo (file there) and in an empty folder (no file, as on Kaggle): both pass. The file written in the empty folder is the same as the one in the repo.
+- With seed 1 the cell stops with "the draw differs from the fixed list of dialogues", with and without the file, and writes no file.
+- The list is still the same as `pick_dialogues(60, 3407)` in `pilot/pilot_v2.py`.
+- Goktug's loop test (`notebook/tests/test_loop.py`) with the changed `03_data.py`: 32 scripted conversations pass.
+- `run_conversations.ipynb`: 27 cells as before, only the cell of `03_data.py` differs, nbformat accepts it and its code cells parse.
+- `check_text_cells.py` finds 13 marked lines (3 in `02_setup.py`, 4 in `03_data.py`, 4 in `04_methodology.py`, 2 in `05_run.py`) and ends with exit code 1.
+- Keyboard check passes on every changed text file.
+
+**Not checked**
+- Nothing ran on Kaggle. The test run that Dan's session pushed through the Kaggle API at 13:40 (a copy of pilot 1) was still "queued" at 15:00, so the API way of starting a run is not proven yet.
+- Dan has not read the code yet.
+
+**Next**
+- A person merges this pull request before the full run, and the run takes `notebook/run_conversations.ipynb` from `main` after that.
+- Dan's session: F (`06_metrics.py`) and G (`07_judge.py`) on `results/pilot/pilot3_conversations.jsonl`, due Sat 5 Dec.
+
+## Fri 4 Dec 2026, 15:45, Dan's Claude session (the project map)
+
+This entry sits below the other entries of the same afternoon on purpose. So its pull request merges without a conflict, before or after the ones of `wp-f-metrics`, `wp-g-judge` and `wp-i-rating-sheet`.
+
+**Done**
+- `coordination/MAP.md`: the project as pictures, for the three of us. Dan asked for it, for Goktug and Antonia. It has five parts: what we build, one conversation message by message, the plan day by day (who, by when, what waits for what), the notebook (which file is whose, where the points of the rubric are), and how the files hang together.
+- It is drawn from `WORKSPLIT.md`, `DESIGN.md`, `notebook/README.md`, `docs/project-brief.md` and `coordination/STATUS.md`. It decides nothing and changes no plan, no code and no rule.
+- One row in `README.md` ("Start here") and one in `coordination/README.md` point to it.
+
+**Checked**
+- Every number, owner and date in the pictures against its source file. The settings (60 dialogues, cap of 7 messages, 10 sentences, the two models) also against `02_setup.py` and `03_data.py`.
+- The five diagrams on GitHub itself, on the branch: screenshots of the page in light and in dark mode at a laptop width. All five are drawn and readable, and the zoom buttons cover no box.
+- A test merge of this branch with `main` and with each of the three branches named above: no conflict.
+- Keyboard check passes on the changed text files.
+
+**Not checked**
+- The page on a phone.
+- None of the three has read the map yet.
+
+**Next**
+- A person merges the pull request. It sits on top of the second pull request of `wp-c-data` and brings that one commit along.
+- The map has one dated part ("Where we are"). The hand-over rule does not update it, the board in `STATUS.md` stays the live state. Whoever changes an owner, a date or a design choice in the source files also changes the picture, or writes it under "Requests".
+
 ## Fri 4 Dec 2026, Goktug's Claude session (claude.ai, cloud), second hand-over
 
 **Done**
