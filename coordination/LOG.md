@@ -2,6 +2,29 @@
 
 Newest entry on top. One entry per working session. Keep entries short.
 
+## Fri 4 Dec 2026, Dan's Claude session, third hand-over (F)
+
+**Done**
+- F: `notebook/sections/06_metrics.py`. One table `metrics` with one row per conversation: messages, tokens in total and per agent, tokens in the Expert's prompt, stopped by tag or cap, format problem, for Expert B the share of relevant sentences it got, seconds.
+- F: `notebook/sections/09_results.py`, part 6.1. A table per Expert (mean and median) with the difference per dialogue, a table of how the conversations stopped, two lines on what the retrieval of Expert B found, and one figure with three parts.
+- `notebook/tests/test_metrics.py`, and notes for Dan's text: `notebook/notes/06_metrics.md` and `09_results.md`.
+- The branch is built on top of `wp-c-data` (second pull request), so the files in `coordination/` do not clash. Merge `wp-c-data` first.
+
+**Checked**
+- `test_metrics.py` on `results/pilot/pilot3_conversations.jsonl` (6 dialogues x 2 Experts): the rows and the table give the numbers counted by hand in the file (for example dialogue 508 with Expert A: 3 messages, 152 tokens, 60 by the Beginner and 92 by the Expert). `gold_found` is 4 of 4, 3 of 4 and 0 of 5 for dialogues 508, 1143 and 2122. With one conversation taken out, its dialogue is left out of the pairs.
+- All sections together (`02` to `06` and `09`) build into a notebook with 35 cells. nbformat accepts it and its 19 code cells parse.
+- Dan's session looked at the figure made from the pilot 3 file. The two colours were checked for colour-blind readers.
+- Keyboard check passes on every new file.
+
+**Not checked**
+- The full run. `results/conversations.jsonl` does not exist yet, so every number in the notes is from the pilot 3 file.
+- The notebook was built and parsed, not run from top to bottom.
+- Dan has not read the code yet.
+
+**Next**
+- G (`07_judge.py`), then the code for the rating sheet.
+- After the full run: run `06` and `09` on the real file and put the real numbers into the notes.
+
 ## Fri 4 Dec 2026, Dan's Claude session, second hand-over
 
 **Done**
