@@ -32,6 +32,7 @@ The regular TA office hours were cancelled (Canvas). Questions go to Canvas Disc
 
 | If you want to know | Read |
 | --- | --- |
+| The whole project as pictures: what we build, one conversation, the plan day by day | [`coordination/MAP.md`](coordination/MAP.md) |
 | Where we are right now and what is next | `coordination/STATUS.md` |
 | Who does what, and by when | `WORKSPLIT.md` |
 | What the assignment asks, the rubric, what we measured in the data | `docs/project-brief.md` |
