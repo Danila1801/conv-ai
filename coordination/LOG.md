@@ -2,6 +2,25 @@
 
 Newest entry on top. One entry per working session. Keep entries short.
 
+## Fri 4 Dec 2026, Dan's Claude session, fifth hand-over (code for I)
+
+**Done**
+- `notebook/sections/08_human_eval.py` (section 5.4, code only): picks the 15 dialogues we rate ourselves as `DESIGN.md` section 9 says (the 10 where the judge's answers for A and B are furthest apart, 5 at random from the rest) and writes `results/human/rating_sheet.csv` (30 rows, shuffled, no Expert) and `results/human/rating_key.csv`.
+- `notebook/tests/test_rating_sheet.py`, and notes for Antonia's text: `notebook/notes/08_human_eval.md` (which conversations, how to fill in the sheet).
+- The Kaggle API way is proven: the copy of pilot 1 pushed at 13:40 waited in the queue until about 15:05, ran 11 minutes, and its output file came back through the API (24 conversations).
+- The branch is built on top of `wp-g-judge`.
+
+**Checked**
+- `test_rating_sheet.py`, with 20 made-up dialogues and judge scores for which the right choice is known: the 10 dialogues come out in the expected order, 5 are drawn from the rest, a dialogue with a missing judge answer is left out, the sheet has 30 rows and no Expert column, the key leads back to the right conversations, a second run writes nothing, a changed choice stops the run.
+- Keyboard check passes on every new file.
+
+**Not checked**
+- Real judge scores. The first run of the judge with the real model is still in the Kaggle queue (pushed 15:15).
+- "A different answer to fulfilled counts 4" is a choice made in the code. No person has confirmed it.
+
+**Next**
+- The loading of our three rating files and the agreement numbers (K).
+
 ## Fri 4 Dec 2026, Dan's Claude session, fourth hand-over (G)
 
 **Done**
