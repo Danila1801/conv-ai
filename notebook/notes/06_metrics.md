@@ -37,11 +37,30 @@ Facts about the counting:
 
 - Why tokens and not words? Tokens are the unit the model works in and the unit of cost. The count comes from the same tokenizer for both Experts.
 - Why does message 1 count 0 tokens? No model wrote it. It is the dialogue quoted by code plus one fixed question.
-- Why is the number of turns not enough? See the numbers in `09_results.md`: in the test run every conversation had 3 messages.
+- Why is the number of turns not enough? In the full run all 120 conversations have 3 messages. The turns are the same for both Experts, the tokens are not: 119.8 new tokens per conversation with Expert A, 105.6 with Expert B (`09_results.md`, part 1).
 - Is `seconds` a result? No. It depends on the machine and on what else runs. We show it as information only.
 - How exact is `gold_found`? It compares the sentence text exactly. Both lists come from the same sentences of the dataset, so the same sentence has the same text. Tested on the test-run file: 4 of 4, 3 of 4 and 0 of 5 for dialogues 508, 1143 and 2122, as counted by hand.
+
+## The table on the full run (4 Dec)
+
+The full run is `results/conversations.jsonl`: 60 dialogues (30 hotel, 30 restaurant), each with Expert A and Expert B, so `metrics` has 120 rows. What the columns hold there:
+
+| Column | In the full run |
+| --- | --- |
+| `messages` | 3 in all 120 rows |
+| `tokens` | from 40 to 177 per conversation. Mean 119.8 with Expert A, 105.6 with Expert B |
+| `beginner_tokens` | mean 53.7 (A) and 49.5 (B) |
+| `expert_tokens` | mean 66.1 (A) and 56.1 (B) |
+| `expert_prompt_tokens` | mean 1235.5 (A) and 559.5 (B) |
+| `stopped_by_tag` | True in all 120 rows |
+| `format_problem` | False in all 120 rows |
+| `gold_found` | Expert B only: mean 80.7%. 1.0 in 33 of 60 dialogues, between 0.5 and 1 in 21, below 0.5 in 6, of which 0.0 in 2 (dialogues 862 and 5345) |
+| `seconds` | mean 10.3 (A) and 8.1 (B), on a Kaggle T4 GPU |
+
+How to get these numbers again: `python notebook/tests/test_full_run.py` prints the table of 6.1 and the lines about `gold_found`.
 
 ## Checked and not checked (4 Dec)
 
 - `python notebook/tests/test_metrics.py` runs this section and the first part of `09_results.py` on `results/pilot/pilot3_conversations.jsonl` (6 dialogues x 2 Experts) and compares with numbers counted by hand. It passes.
-- Not checked: the full run. The file `results/conversations.jsonl` does not exist yet.
+- `python notebook/tests/test_full_run.py` runs the same on the full run. Every mean is counted a second time straight from the lines of the file, and both counts agree. They also agree with what `notebook/tests/check_results.py` (Goktug's session) prints for the file: 120 and 106 new tokens, 1236 and 560 prompt tokens, 10.3 and 8.1 seconds.
+- Not checked by a person: nobody has read the 120 rows one by one.
