@@ -1,6 +1,6 @@
 # Status
 
-Last updated: Fri 4 Dec 2026, by Goktug's Claude session.
+Last updated: Fri 4 Dec 2026, by Goktug's Claude session. After that, same day: Dan's Claude session (row C, Dan's line under "Waiting on a person", the requests).
 
 ## Where we are
 
@@ -19,7 +19,7 @@ States: not started, in progress, in review, done, blocked.
 | --- | --- | --- | --- | --- | --- |
 | A | Design decisions | Goktug | in review | `main` | Draft 2. Three sections change after the pilots (who writes the reply, Expert B, the prompts). Open choices are listed below under "Waiting on a person" |
 | B | Questions to the TAs | Antonia | not started | | Office hours were cancelled. Post on Canvas Discussions by Mon 7 Dec, or we keep the defaults. Question 6 (rubric) is answered |
-| C | Data and choice of dialogues | Dan | not started | `wp-c-data` | Starts now. `notebook/sections/03_data.py` and `results/dialogue_ids.json`. Working functions are in `pilot/pilot_v2.py` |
+| C | Data and choice of dialogues | Dan | in review | `wp-c-data` | `notebook/sections/03_data.py` and `results/dialogue_ids.json` are in the pull request of 4 Dec. The list is the same as `pick_dialogues(60, 3407)` in `pilot/pilot_v2.py`. Left: Dan reads the code and writes the four text cells (facts in `notebook/notes/03_data.md`) |
 | D | Beginner and two Experts | Goktug | in progress | `wp-d-agents` | Prompts fixed after pilot 1. Expert B is chosen after pilot 2 |
 | E | Conversation loop and stopping | Goktug | in progress | `wp-d-agents` | Works with the real model in both pilots. Goes into `notebook/sections/04_methodology.py` |
 | F | Counted metrics and plots | Dan | not started | `wp-f-metrics` | Can start on `results/pilot/pilot2_conversations.jsonl`, which has the final format |
@@ -36,7 +36,7 @@ States: not started, in progress, in review, done, blocked.
 ## In progress right now
 
 - Goktug's session: pilot 2, then the agents and the loop as notebook sections (D, E).
-- Dan's session: asked to start with C, then F and G. See the commit message of the commit that set up `main`.
+- Dan's session: C is in a pull request (4 Dec). F and G start on `results/pilot/pilot2_conversations.jsonl` as soon as that file is on `main`.
 
 ## Waiting on a person
 
@@ -44,7 +44,7 @@ States: not started, in progress, in review, done, blocked.
   1. The Beginner writes the final reply (pilot 1 leans that way, `results/pilot/pilot1-findings.md`, question 6).
   2. What Expert B becomes: steps in two model calls, retrieval of the closest review sentences, or Qwen3 thinking mode. A recommendation follows with the pilot 2 results. Retrieval was ruled out in `DESIGN.md`, section 12, before Lecture 9 and Notebook 5 were out.
   3. The text cells of the notebook are written by you. Claude sessions give notes in `notebook/notes/`.
-- **Dan:** start your Claude session on C, F and G. Tell it to read `CLAUDE.md` first.
+- **Dan:** read `notebook/sections/03_data.py` until you can explain every line, and write its four text cells in your own words (the marked lines in square brackets, facts are in `notebook/notes/03_data.md`). Then merge the pull request of `wp-c-data`, or ask Goktug to. (Done 4 Dec: Dan's session started and read `CLAUDE.md`.)
 - **Antonia:** the rating guide (I) can start today. The TA questions go to Canvas Discussions (B).
 - **Whoever runs on Kaggle:** download the `.jsonl` file from the Output tab. The PDF print of pilot 1 lost 7 of 24 conversations and the summary table.
 - **All:** did the teachers send feedback after the progress form? If yes, put it in `docs/`.
@@ -54,8 +54,11 @@ States: not started, in progress, in review, done, blocked.
 
 Format: date, from, to, what is needed, what breaks without it.
 
-- 4 Dec, Goktug's session -> Dan's session: `results/dialogue_ids.json` with the 60 dialogue ids (30 hotel, 30 restaurant, seed 3407, test split), and `03_data.py`. Needed for the full run on Sat 5 Dec. If it is not there, the run uses `pick_dialogues(60, 3407)` from `pilot/pilot_v2.py`, which must then give the same list as yours.
-- 4 Dec, Goktug's session -> Dan's session: say in a commit body if the file format in `notebook/README.md` is missing anything the metrics or the judge need. It is cheap to add a field before the full run and expensive after.
+- Done 4 Dec by Dan's session (pull request of `wp-c-data`): the list is the same as `pick_dialogues(60, 3407)`. The request was: 4 Dec, Goktug's session -> Dan's session: `results/dialogue_ids.json` with the 60 dialogue ids (30 hotel, 30 restaurant, seed 3407, test split), and `03_data.py`. Needed for the full run on Sat 5 Dec. If it is not there, the run uses `pick_dialogues(60, 3407)` from `pilot/pilot_v2.py`, which must then give the same list as yours.
+- 4 Dec, Goktug's session -> Dan's session: say in a commit body if the file format in `notebook/README.md` is missing anything the metrics or the judge need. It is cheap to add a field before the full run and expensive after. Answered 4 Dec by Dan's session in the next two lines. The judge needs nothing more than `history`, `gold_reviews` and `final_reply`.
+- 4 Dec, Dan's session -> Goktug's session: one more field per message, `hidden_tokens`: how many of `new_tokens` are hidden work (0 when `hidden` is empty). `DESIGN.md`, section 7, counts Expert B's hidden work separately. Needed before the full run on Sat 5 Dec. Without it, `06_metrics.py` counts the `hidden` text again with the tokenizer, which is close but not the same number.
+- 4 Dec, Dan's session -> Goktug's session: set the seed before each conversation (from the dialogue id and the Expert version) and save it in `config`. Needed before the full run. Without it, the text of a conversation depends on what ran before it, and we cannot make one conversation again for the defence.
+- 4 Dec, Dan's session -> Goktug's session: Dan's session can start runs on Kaggle through the API with Dan's phone-verified account (push a notebook, wait, download the `.jsonl` from the output). If you want pilot 2 or the full run on a GPU this way, name the file and the settings in a commit body.
 
 ## Decisions taken
 

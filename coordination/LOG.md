@@ -2,6 +2,28 @@
 
 Newest entry on top. One entry per working session. Keep entries short.
 
+## Fri 4 Dec 2026, Dan's Claude session (Claude Code, Dan's laptop)
+
+**Done**
+- C: `notebook/sections/03_data.py` (code cells, and four marked places for Dan's text) and `results/dialogue_ids.json` (the 60 dialogues). Facts for the text cells: `notebook/notes/03_data.md`.
+- Earlier the same day, before the clean `main` was there: comments on pull requests #1 and #2, issues #4 to #6 and a draft pull request #3. #3 and #4 are closed now. #5 and #6 are corrected to match `main`.
+- Set up the Kaggle command line tool (2.2.5) with Dan's account. It starts a notebook run and fetches the output files, without clicking.
+
+**Checked**
+- `03_data.py` ran on a fresh clone of the data: 5,475 test dialogues, 2,798 that need the knowledge base, 1,762 usable (1,307 hotel, 455 restaurant). Same numbers as `docs/project-brief.md`, section 3.
+- The list is identical to `pick_dialogues(60, 3407)` from `pilot/pilot_v2.py`. The three helper functions return the same text as the ones there, for all 60 dialogues.
+- A second run with the file in place: the check cell passes.
+- `notebook/build_notebook.py` builds a notebook from the section (10 cells), nbformat accepts it, the code cells compile. The keyboard check passes on the three new files.
+
+**Not checked**
+- Not run on Kaggle, and not run together with `02_setup.py`, which is not there yet. It needs `SEED` from it.
+- Dan has not read the code yet, and the text cells are not written.
+- The copy of the pilot 1 notebook that this session pushed to Kaggle at 13:40 was still in Kaggle's queue at 14:00. If it runs, the full `pilot_conversations.jsonl` of pilot 1 (all 24 conversations) can go into `results/pilot/`.
+
+**Next**
+- F and G on `results/pilot/pilot2_conversations.jsonl`, when that file is on `main`.
+- Dan: read `03_data.py`, write its text cells.
+
 ## Fri 4 Dec 2026, Goktug's Claude session (claude.ai, cloud)
 
 **Done**
