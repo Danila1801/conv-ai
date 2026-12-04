@@ -2,6 +2,31 @@
 
 Newest entry on top. One entry per working session. Keep entries short.
 
+## Fri 4 Dec 2026, Dan's Claude session, second hand-over
+
+**Done**
+- C: the 60 dialogue ids are written into `notebook/sections/03_data.py` as `FIXED_IDS`, and the draw is checked against them. So the check also runs on Kaggle, where `results/dialogue_ids.json` is not there (asked for by Goktug's session, needed before the full run). The file stays as the copy to read. If it is there, it is checked against the same list.
+- `notebook/run_conversations.ipynb` built again with the command in `notebook/README.md`, because `03_data.py` changed.
+- `notebook/tests/check_text_cells.py`: lists the text cells that are still to write and ends with an error while one is left. It looks for "Text to write (" and "writes this text cell".
+- `notebook/notes/03_data.md`, part 3: the new facts about the fixed list.
+
+**Checked**
+- `03_data.py` with seed 3407, in the repo (file there) and in an empty folder (no file, as on Kaggle): both pass. The file written in the empty folder is the same as the one in the repo.
+- With seed 1 the cell stops with "the draw differs from the fixed list of dialogues", with and without the file, and writes no file.
+- The list is still the same as `pick_dialogues(60, 3407)` in `pilot/pilot_v2.py`.
+- Goktug's loop test (`notebook/tests/test_loop.py`) with the changed `03_data.py`: 32 scripted conversations pass.
+- `run_conversations.ipynb`: 27 cells as before, only the cell of `03_data.py` differs, nbformat accepts it and its code cells parse.
+- `check_text_cells.py` finds 13 marked lines (3 in `02_setup.py`, 4 in `03_data.py`, 4 in `04_methodology.py`, 2 in `05_run.py`) and ends with exit code 1.
+- Keyboard check passes on every changed text file.
+
+**Not checked**
+- Nothing ran on Kaggle. The test run that Dan's session pushed through the Kaggle API at 13:40 (a copy of pilot 1) was still "queued" at 15:00, so the API way of starting a run is not proven yet.
+- Dan has not read the code yet.
+
+**Next**
+- A person merges this pull request before the full run, and the run takes `notebook/run_conversations.ipynb` from `main` after that.
+- Dan's session: F (`06_metrics.py`) and G (`07_judge.py`) on `results/pilot/pilot3_conversations.jsonl`, due Sat 5 Dec.
+
 ## Fri 4 Dec 2026, Goktug's Claude session (claude.ai, cloud), second hand-over
 
 **Done**
